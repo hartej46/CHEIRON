@@ -93,13 +93,53 @@ export const clearSession = async (): Promise<{ success: boolean; message?: stri
 
 /**
  * Checks if the backend server is reachable and healthy.
- * Used on Render free tier to detect when the instance is waking up from sleep.
+ * Pings root endpoint (which returns 200 on all backend deployments) with fallback to /health.
  */
 export const checkBackendHealth = async (): Promise<boolean> => {
+    try {
+        const response = await apiClient.get("/", { timeout: 5000 });
+        if (response.status === 200) return true;
+    } catch {
+        // Fall through to /health fallback
+    }
+
     try {
         const response = await apiClient.get("/health", { timeout: 5000 });
         return response.status === 200;
     } catch {
         return false;
     }
+};
+
+export interface IceServersResponse {
+    success: boolean;
+    iceServers: RTCIceServer[];
+    hasTurn: boolean;
+}
+
+const DEFAULT_FALLBACK_ICE_SERVERS: RTCIceServer[] = [
+    { urls: "stun:stun.l.google.com:19302" },
+    { urls: "stun:stun1.l.google.com:19302" },
+    { urls: "stun:stun.cloudflare.com:3478" },
+];
+
+/**
+ * Fetches STUN/TURN ICE server configuration from the backend.
+ * Falls back to public STUN servers if the request fails.
+ */
+export const getIceServers = async (): Promise<IceServersResponse> => {
+    try {
+        const response = await apiClient.get<IceServersResponse>("/ice-servers", { timeout: 5000 });
+        if (response.data && Array.isArray(response.data.iceServers) && response.data.iceServers.length > 0) {
+            return response.data;
+        }
+    } catch (error) {
+        console.warn("Failed to fetch ICE servers from backend, falling back to STUN:", error);
+    }
+
+    return {
+        success: false,
+        iceServers: DEFAULT_FALLBACK_ICE_SERVERS,
+        hasTurn: false,
+    };
 };
