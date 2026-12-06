@@ -16,13 +16,20 @@ const CACHE_TTL_MS = 15 * 60 * 1000;
 const FETCH_TIMEOUT_MS = 5000;
 
 let cachedTurnServers: IceServerEntry[] | null = null;
+let cachedTurnProviders: string[] = [];
 let cacheExpiresAt = 0;
 
-function hasTurnEntry(servers: IceServerEntry[]): boolean {
-    return servers.some((entry) => {
+function countTurnEntries(servers: IceServerEntry[]): number {
+    return servers.reduce((count, entry) => {
         const urls = Array.isArray(entry.urls) ? entry.urls : [entry.urls];
-        return urls.some((u) => u.startsWith("turn:") || u.startsWith("turns:"));
-    });
+        return (
+            count + urls.filter((url) => url.startsWith("turn:") || url.startsWith("turns:")).length
+        );
+    }, 0);
+}
+
+function hasTurnEntry(servers: IceServerEntry[]): boolean {
+    return countTurnEntries(servers) > 0;
 }
 
 async function fetchCloudflareTurn(
@@ -83,9 +90,10 @@ async function fetchMeteredTurn(
         );
 
         if (!response.ok) {
-            req.log.warn(
-                { status: response.status },
-                "Metered TURN credential request failed"
+            console.error(
+                "Metered TURN credential request failed",
+                response.status,
+                response.statusText
             );
             return [];
         }
@@ -129,6 +137,16 @@ export async function getIceServers(req: FastifyRequest, reply: FastifyReply) {
     const now = Date.now();
 
     if (cachedTurnServers && now < cacheExpiresAt) {
+        req.log.info(
+            {
+                meteredAppNameDefined: Boolean(config.METERED_APP_NAME),
+                meteredApiKeyDefined: Boolean(config.METERED_API_KEY),
+                provider:
+                    cachedTurnProviders.length > 0 ? cachedTurnProviders.join(",") : "stun-only",
+                turnEntryCount: countTurnEntries(cachedTurnServers),
+            },
+            "ICE server configuration"
+        );
         return reply.send({
             success: true,
             iceServers: [...DEFAULT_STUN_SERVERS, ...cachedTurnServers],
@@ -137,6 +155,7 @@ export async function getIceServers(req: FastifyRequest, reply: FastifyReply) {
     }
 
     const dynamicTurnServers: IceServerEntry[] = [];
+    const turnProviders: string[] = [];
 
     if (config.CLOUDFLARE_TURN_KEY_ID && config.CLOUDFLARE_TURN_API_TOKEN) {
         const cfServers = await fetchCloudflareTurn(
@@ -144,6 +163,7 @@ export async function getIceServers(req: FastifyRequest, reply: FastifyReply) {
             config.CLOUDFLARE_TURN_API_TOKEN,
             req
         );
+        if (hasTurnEntry(cfServers)) turnProviders.push("cloudflare");
         dynamicTurnServers.push(...cfServers);
     }
 
@@ -153,18 +173,30 @@ export async function getIceServers(req: FastifyRequest, reply: FastifyReply) {
             config.METERED_API_KEY,
             req
         );
+        if (hasTurnEntry(meteredServers)) turnProviders.push("metered");
         dynamicTurnServers.push(...meteredServers);
     }
 
     const staticServers = getStaticTurnServers(config);
+    if (hasTurnEntry(staticServers)) turnProviders.push("static");
     const turnServers = [...dynamicTurnServers, ...staticServers];
 
     if (turnServers.length > 0) {
         cachedTurnServers = turnServers;
+        cachedTurnProviders = turnProviders;
         cacheExpiresAt = now + CACHE_TTL_MS;
     }
 
     const iceServers = [...DEFAULT_STUN_SERVERS, ...turnServers];
+    req.log.info(
+        {
+            meteredAppNameDefined: Boolean(config.METERED_APP_NAME),
+            meteredApiKeyDefined: Boolean(config.METERED_API_KEY),
+            provider: turnProviders.length > 0 ? turnProviders.join(",") : "stun-only",
+            turnEntryCount: countTurnEntries(turnServers),
+        },
+        "ICE server configuration"
+    );
 
     return reply.send({
         success: true,
