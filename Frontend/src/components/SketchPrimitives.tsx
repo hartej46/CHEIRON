@@ -752,6 +752,162 @@ export const SketchArenaDoodles: React.FC<{ variant?: "arena" | "landing" }> = (
                     strokeLinejoin="round"
                 />
             </svg>
+
+            {/* Extra balanced perimeter 4-point sparkle stars for Landing Page */}
+            {variant === "landing" && (
+                <>
+                    {/* 1. Small lavender sparkle between navbar & hero heading */}
+                    <svg
+                        className="arena-deco deco-landing-star deco-landing-star-1"
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            d="M12 2 C13 8.5 15.5 11 22 12 C15.5 13 13 15.5 12 22 C11 15.5 8.5 13 2 12 C8.5 11 11 8.5 12 2 Z"
+                            fill="#C4B5FD"
+                            stroke={ink}
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        />
+                    </svg>
+
+                    {/* 2. Medium yellow sparkle above live preview card */}
+                    <svg
+                        className="arena-deco deco-landing-star deco-landing-star-2"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 32 32"
+                    >
+                        <path
+                            d="M16 2.5 C17.5 11.5 20.5 14.5 29.5 16 C20.5 17.5 17.5 20.5 16 29.5 C14.5 20.5 11.5 17.5 2.5 16 C11.5 14.5 14.5 11.5 16 2.5 Z"
+                            transform="translate(2, 2)"
+                            fill={shadowInk}
+                        />
+                        <path
+                            d="M16 2.5 C17.5 11.5 20.5 14.5 29.5 16 C20.5 17.5 17.5 20.5 16 29.5 C14.5 20.5 11.5 17.5 2.5 16 C11.5 14.5 14.5 11.5 16 2.5 Z"
+                            fill="#FFE566"
+                            stroke={ink}
+                            strokeWidth="2.1"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        />
+                    </svg>
+
+                    {/* 3. Small pink sparkle on upper-right outer margin */}
+                    <svg
+                        className="arena-deco deco-landing-star deco-landing-outer deco-landing-star-3"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            d="M12 2.5 C13.2 8.8 15.2 10.8 21.5 12 C15.2 13.2 13.2 15.2 12 21.5 C10.8 15.2 8.8 13.2 2.5 12 C8.8 10.8 10.8 8.8 12 2.5 Z"
+                            fill="#F9A8B8"
+                            stroke={ink}
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        />
+                    </svg>
+
+                    {/* 4. Medium teal sparkle on mid-right outer margin */}
+                    <svg
+                        className="arena-deco deco-landing-star deco-landing-outer deco-landing-star-4"
+                        width="26"
+                        height="26"
+                        viewBox="0 0 32 32"
+                    >
+                        <path
+                            d="M16 2 C17.8 11 21 14.2 30 16 C21 17.8 17.8 21 16 30 C14.2 21 11 17.8 2 16 C11 14.2 14.2 11 16 2 Z"
+                            transform="translate(2, 2)"
+                            fill={shadowInk}
+                        />
+                        <path
+                            d="M16 2 C17.8 11 21 14.2 30 16 C21 17.8 17.8 21 16 30 C14.2 21 11 17.8 2 16 C11 14.2 14.2 11 16 2 Z"
+                            fill="#4ECDC4"
+                            stroke={ink}
+                            strokeWidth="2.1"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        />
+                    </svg>
+
+                    {/* 5. Small lavender sparkle in bottom-right margin */}
+                    <svg
+                        className="arena-deco deco-landing-star deco-landing-star-5"
+                        width="17"
+                        height="17"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            d="M12 2 C12.8 8.6 15.4 11.2 22 12 C15.4 12.8 12.8 15.4 12 22 C11.2 15.4 8.6 12.8 2 12 C8.6 11.2 11.2 8.6 12 2 Z"
+                            fill="#C4B5FD"
+                            stroke={ink}
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        />
+                    </svg>
+
+                    {/* 6. Small coral sparkle on mid-left outer margin */}
+                    <svg
+                        className="arena-deco deco-landing-star deco-landing-outer deco-landing-star-6"
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            d="M12 2.2 C13.1 8.9 15.1 10.9 21.8 12 C15.1 13.1 13.1 15.1 12 21.8 C10.9 15.1 8.9 13.1 2.2 12 C8.9 10.9 10.9 8.9 12 2.2 Z"
+                            fill="#E8635A"
+                            stroke={ink}
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        />
+                    </svg>
+
+                    {/* 7. Medium yellow sparkle in bottom-left corner */}
+                    <svg
+                        className="arena-deco deco-landing-star deco-landing-star-7"
+                        width="23"
+                        height="23"
+                        viewBox="0 0 32 32"
+                    >
+                        <path
+                            d="M16 2.5 C17.3 11.7 20.3 14.7 29.5 16 C20.3 17.3 17.3 20.3 16 29.5 C14.7 20.3 11.7 17.3 2.5 16 C11.7 14.7 14.7 11.7 16 2.5 Z"
+                            transform="translate(1.8, 1.8)"
+                            fill={shadowInk}
+                        />
+                        <path
+                            d="M16 2.5 C17.3 11.7 20.3 14.7 29.5 16 C20.3 17.3 17.3 20.3 16 29.5 C14.7 20.3 11.7 17.3 2.5 16 C11.7 14.7 14.7 11.7 16 2.5 Z"
+                            fill="#FFE566"
+                            stroke={ink}
+                            strokeWidth="2.1"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        />
+                    </svg>
+
+                    {/* 8. Small teal sparkle under setup card */}
+                    <svg
+                        className="arena-deco deco-landing-star deco-landing-star-8"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            d="M12 2 C13.2 8.7 15.3 10.8 22 12 C15.3 13.2 13.2 15.3 12 22 C10.8 15.3 8.7 13.2 2 12 C8.7 10.8 10.8 8.7 12 2 Z"
+                            fill="#4ECDC4"
+                            stroke={ink}
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        />
+                    </svg>
+                </>
+            )}
         </div>
     );
 };

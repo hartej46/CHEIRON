@@ -145,6 +145,8 @@
     position: fixed;
     inset: 0;
     pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
     z-index: 0;
     overflow: hidden;
     opacity: 0.72;
@@ -165,6 +167,55 @@
 .landing-doodles-layer .deco-star-tl {
     top: 132px;
     left: 2.2%;
+}
+
+/* Balanced perimeter & open-gap sparkle stars on Landing Page */
+.landing-doodles-layer .deco-landing-star-1 {
+    top: 74px;
+    left: 38.5%;
+    transform: rotate(12deg);
+}
+
+.landing-doodles-layer .deco-landing-star-2 {
+    top: 86px;
+    right: 23%;
+    transform: rotate(-14deg);
+}
+
+.landing-doodles-layer .deco-landing-star-3 {
+    top: 24%;
+    right: 1.6%;
+    transform: rotate(18deg);
+}
+
+.landing-doodles-layer .deco-landing-star-4 {
+    top: 52%;
+    right: 1.8%;
+    transform: rotate(-8deg);
+}
+
+.landing-doodles-layer .deco-landing-star-5 {
+    bottom: 18px;
+    right: 14%;
+    transform: rotate(15deg);
+}
+
+.landing-doodles-layer .deco-landing-star-6 {
+    top: 56%;
+    left: 1.6%;
+    transform: rotate(-16deg);
+}
+
+.landing-doodles-layer .deco-landing-star-7 {
+    bottom: 28px;
+    left: 4.5%;
+    transform: rotate(8deg);
+}
+
+.landing-doodles-layer .deco-landing-star-8 {
+    bottom: 14px;
+    left: 21%;
+    transform: rotate(-11deg);
 }
 
 /* Ensure inline underline SVG sizes properly regardless of stylesheet load order */
@@ -1110,7 +1161,17 @@
 }
 
 /* ── Responsive Breakpoints ──────────────────────────────────────────────── */
+@media (max-width: 1180px) {
+    .landing-doodles-layer .deco-landing-outer {
+        display: none;
+    }
+}
+
 @media (max-width: 1040px) {
+    .landing-doodles-layer .deco-landing-star {
+        display: none;
+    }
+
     .landing-hero-grid {
         grid-template-columns: 1fr;
         max-width: 720px;
