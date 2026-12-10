@@ -91,7 +91,7 @@ export const SculptedHandSVG: React.FC<SculptedHandProps> = ({
     const isWin = role === "winner";
     const isLoss = role === "loser";
 
-    const outerInk = isDark ? "#4E4B5C" : "#111111";
+    const outerInk = isDark ? "#454252" : "#111111";
     const shadowInk = isDark ? "#000000" : "#111111";
 
     const cuffFill = isWin ? "#FFE566" : isLoss ? "#E8635A" : "#C4B5FD";
@@ -393,7 +393,7 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
     const { isDark } = useTheme();
     const isConnected = callState === "connected";
     const neutralCardFill = isDark ? "#25242E" : "#FFFFFF";
-    const ink = isDark ? "#4E4B5C" : "#111111";
+    const ink = isDark ? "#454252" : "#111111";
     const shadowInk = isDark ? "#000000" : "#111111";
 
     // Idle / Searching / Stopped state
@@ -446,7 +446,7 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
                             <path
                                 d="M32 6 C47 5, 58 17, 57 32 C56 48, 45 58, 31 57 C16 56, 6 46, 7 31 C8 16, 19 7, 32 6 Z"
                                 fill="#F9A8B8"
-                                stroke={ink}
+                                stroke={isDark ? "#000000" : "#111111"}
                                 strokeWidth="2.4"
                             />
                             <rect x="23" y="22" width="6" height="20" rx="2" fill="#111111" />

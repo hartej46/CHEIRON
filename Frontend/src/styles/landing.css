@@ -43,25 +43,52 @@
     --nb-surface-muted: #2d2c38;
     --nb-ink: #f0ece1;
     --nb-ink-muted: #a6a2b3;
-    --nb-line: #4e4b5c;
+    --nb-line: #454252;
+    --nb-pastel-ink: #111116;
 }
 
 [data-theme="dark"] .landing-status-dot-btn {
+    border-color: #454252;
     box-shadow: 2px 2px 0px 0px #000000;
 }
 
 [data-theme="dark"] .hardware-preview-viewport {
+    border-color: #454252;
     box-shadow: 3px 3px 0px 0px #000000;
     background: #1c1b22;
 }
 
 [data-theme="dark"] .sim-pod-viewport {
+    border-color: #454252;
     background: #1c1b22;
 }
 
-[data-theme="dark"] .sim-avatar-circle {
-    border-color: #111111;
+[data-theme="dark"] .sim-avatar-circle,
+[data-theme="dark"] .sim-vs-pill,
+[data-theme="dark"] .sim-tag,
+[data-theme="dark"] .hardware-ready-tag,
+[data-theme="dark"] .checking-eyebrow {
+    border-color: #000000;
     box-shadow: 2px 2px 0px 0px #000000;
+    color: #111116;
+}
+
+[data-theme="dark"] .landing-brand-ring,
+[data-theme="dark"] .status-indicator-dot {
+    border-color: #000000;
+}
+
+[data-theme="dark"] .landing-brand-name,
+[data-theme="dark"] .landing-profile-face,
+[data-theme="dark"] .landing-notice-inner,
+[data-theme="dark"] .landing-submit-face,
+[data-theme="dark"] .spec-pill-inner,
+[data-theme="dark"] .simulator-float-tag-inner,
+[data-theme="dark"] .sim-outcome-inner,
+[data-theme="dark"] .move-btn-face,
+[data-theme="dark"] .hardware-status-inner.granted,
+[data-theme="dark"] .hardware-status-inner.requesting {
+    color: #111116;
 }
 
 [data-theme="dark"] .sim-pod-label {
@@ -123,7 +150,8 @@
 }
 
 [data-theme="dark"] .landing-doodles-layer {
-    opacity: 0.56;
+    opacity: 0.55;
+    filter: saturate(0.85);
 }
 
 /* Keep top-right decorative blob away from navigation controls */

@@ -1205,7 +1205,7 @@ export function VideoRoom() {
                             }`}
                         />
                         <span className="arena-brand-name">cheiron</span>
-                        <SketchDivider orientation="vertical" length={16} color="#111111" variant="wobble" />
+                        <SketchDivider orientation="vertical" length={16} color={isDark ? "#000000" : "#111111"} variant="wobble" />
                         <span className="arena-brand-status">
                             {isConnected ? formatDuration(callDuration) : callState === "searching" ? "searching" : "idle"}
                         </span>
@@ -1656,7 +1656,11 @@ export function VideoRoom() {
                             faceClassName="dock-btn-face dock-btn-face-darktext"
                             title={isConnected ? "End Call / Stop" : "Stop Searching"}
                         >
-                            <Square size={14} fill="#FFFFFF" stroke="#FFFFFF" />
+                            <Square
+                                size={14}
+                                fill={isDark ? "#111116" : "#FFFFFF"}
+                                stroke={isDark ? "#111116" : "#FFFFFF"}
+                            />
                             <span>stop</span>
                         </SketchButton>
                     )}

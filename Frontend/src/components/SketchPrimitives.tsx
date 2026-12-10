@@ -247,7 +247,7 @@ export const SketchSurface: React.FC<SketchSurfaceProps> = ({
     const { ref, size } = useElementSize<HTMLElement>();
 
     const resolvedFill = fill ?? (isDark ? "#25242E" : "#FFFFFF");
-    const defaultStroke = onPastel ? "#111111" : isDark ? "#4E4B5C" : "#111111";
+    const defaultStroke = onPastel ? (isDark ? "#000000" : "#111111") : isDark ? "#454252" : "#111111";
     const defaultShadow = isDark ? "#000000" : "#111111";
     const resolvedStroke = stroke ?? defaultStroke;
     const resolvedShadow = shadowColor ?? defaultShadow;
@@ -349,7 +349,7 @@ export const SketchButton: React.FC<SketchButtonProps> = ({
     const { isDark } = useTheme();
     const { ref, size } = useElementSize<HTMLButtonElement>();
 
-    const defaultStroke = onPastel ? "#111111" : isDark ? "#4E4B5C" : "#111111";
+    const defaultStroke = onPastel ? (isDark ? "#000000" : "#111111") : isDark ? "#454252" : "#111111";
     const defaultShadow = isDark ? "#000000" : "#111111";
     const resolvedStroke = stroke ?? defaultStroke;
     const resolvedShadow = shadowColor ?? defaultShadow;
@@ -457,7 +457,7 @@ export const SketchDivider: React.FC<SketchDividerProps> = ({
     className = "",
 }) => {
     const { isDark } = useTheme();
-    const resolvedColor = color ?? (isDark ? "#4E4B5C" : "#111111");
+    const resolvedColor = color ?? (isDark ? "#454252" : "#111111");
 
     if (orientation === "vertical") {
         const d =
@@ -520,7 +520,8 @@ interface SketchPipProps {
  */
 export const SketchRoundPip: React.FC<SketchPipProps> = ({ outcome, isCurrent, index }) => {
     const { isDark } = useTheme();
-    const ink = isDark ? "#4E4B5C" : "#111111";
+    const isColored = Boolean(outcome || isCurrent);
+    const ink = isDark ? (isColored ? "#000000" : "#454252") : "#111111";
     const shadowInk = isDark ? "#000000" : "#111111";
     const emptyFill = isDark ? "#2D2C38" : "#FFFFFF";
     const fill =
@@ -635,7 +636,7 @@ export const SketchArenaDoodles: React.FC<{ variant?: "arena" | "landing" }> = (
     variant = "arena",
 }) => {
     const { isDark } = useTheme();
-    const ink = isDark ? "#4E4B5C" : "#111111";
+    const ink = isDark ? "#454252" : "#111111";
     const shadowInk = isDark ? "#000000" : "#111111";
 
     return (
