@@ -1,10 +1,11 @@
 import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Lock, Play, RefreshCw, ShieldAlert, Trophy } from "lucide-react";
+import { Check, Lock, LogOut, Play, RefreshCw, ShieldAlert, Trophy } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
 import { SketchButton, SketchDivider, SketchSurface } from "./SketchPrimitives";
 
 export type NormalizedMove = "rock" | "paper" | "scissors" | "none";
+export type RematchStatus = "idle" | "waiting" | "incoming" | "declined";
 
 export interface RoundResultData {
     winner: "user" | "opponent" | "draw";
@@ -29,9 +30,11 @@ interface DuelClashStageProps {
     scores: { user: number; opponent: number };
     lastRoundResult: RoundResultData | null;
     matchWinner: "user" | "opponent" | "draw" | null;
+    rematchStatus: RematchStatus;
     connectionStatus: string;
     opponentNickname: string | null;
     onStartSearching: () => void;
+    onRequestRematch: () => void;
     onNextOpponent: () => void;
 }
 
@@ -379,9 +382,11 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
     scores,
     lastRoundResult,
     matchWinner,
+    rematchStatus,
     connectionStatus,
     opponentNickname,
     onStartSearching,
+    onRequestRematch,
     onNextOpponent,
 }) => {
     const { isDark } = useTheme();
@@ -629,17 +634,74 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
                     <p className="duel-subcopy">
                         vs {opponentNickname || "stranger"}
                     </p>
-                    <SketchButton
-                        fill="#FFFFFF"
-                        onPastel={true}
-                        shadow={4}
-                        radius={12}
-                        seed="duel-next-opp"
-                        onClick={onNextOpponent}
-                        faceClassName="duel-primary-cta-face"
-                    >
-                        <span>next opponent</span>
-                    </SketchButton>
+
+                    {rematchStatus === "incoming" && (
+                        <span className="duel-phase-chip chip-yellow duel-rematch-badge">
+                            Opponent wants a rematch
+                        </span>
+                    )}
+                    {rematchStatus === "declined" && (
+                        <span className="duel-phase-chip chip-coral duel-rematch-badge">
+                            Opponent declined rematch
+                        </span>
+                    )}
+
+                    <div className="duel-gameover-actions">
+                        <SketchButton
+                            fill={
+                                rematchStatus === "incoming"
+                                    ? matchWinner === "draw"
+                                        ? "#4ECDC4"
+                                        : "#FFE566"
+                                    : "#FFFFFF"
+                            }
+                            onPastel={true}
+                            shadow={4}
+                            radius={12}
+                            seed="duel-rematch"
+                            disabled={rematchStatus === "waiting"}
+                            onClick={onRequestRematch}
+                            className={`duel-rematch-btn ${
+                                rematchStatus === "waiting"
+                                    ? "is-waiting"
+                                    : rematchStatus === "incoming"
+                                      ? "is-incoming"
+                                      : ""
+                            }`}
+                            faceClassName="duel-primary-cta-face"
+                        >
+                            {rematchStatus === "waiting" ? (
+                                <>
+                                    <RefreshCw size={14} strokeWidth={2.5} className="spin-slow" />
+                                    <span>Waiting for opponent...</span>
+                                </>
+                            ) : rematchStatus === "incoming" ? (
+                                <>
+                                    <Check size={15} strokeWidth={2.6} />
+                                    <span>Accept Rematch</span>
+                                </>
+                            ) : (
+                                <>
+                                    <RefreshCw size={14} strokeWidth={2.5} />
+                                    <span>Rematch</span>
+                                </>
+                            )}
+                        </SketchButton>
+
+                        <SketchButton
+                            fill="#FAFADF"
+                            onPastel={true}
+                            shadow={3}
+                            radius={12}
+                            seed="duel-next-opp"
+                            onClick={onNextOpponent}
+                            className="duel-leave-match-btn"
+                            faceClassName="duel-secondary-cta-face"
+                        >
+                            <LogOut size={13} strokeWidth={2.4} />
+                            <span>Leave / New Match</span>
+                        </SketchButton>
+                    </div>
                 </SketchSurface>
             </motion.div>
         );

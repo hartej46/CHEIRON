@@ -23,7 +23,7 @@ import { useTheme } from "../context/ThemeContext";
 import { initPlayer, getSessionDetails, getIceServers } from "../service/service";
 import { config } from "../config/Config";
 import { ProfileModal } from "../components/ProfileModal";
-import { DuelClashStage } from "../components/DuelClashStage";
+import { DuelClashStage, type RematchStatus } from "../components/DuelClashStage";
 import {
     SketchArenaDoodles,
     SketchButton,
@@ -102,6 +102,7 @@ export function VideoRoom() {
     const [round, setRound] = useState(0);
     const [scores, setScores] = useState({ user: 0, opponent: 0 });
     const [matchWinner, setMatchWinner] = useState<"user" | "opponent" | "draw" | null>(null);
+    const [rematchStatus, setRematchStatus] = useState<RematchStatus>("idle");
     const [roundHistory, setRoundHistory] = useState<Array<"user" | "opponent" | "draw">>([]);
     const [lastRoundResult, setLastRoundResult] = useState<{
         winner: "user" | "opponent" | "draw";
@@ -531,6 +532,7 @@ export function VideoRoom() {
         setRound(0);
         setScores({ user: 0, opponent: 0 });
         setMatchWinner(null);
+        setRematchStatus("idle");
         setRoundHistory([]);
         setLastRoundResult(null);
     }, []);
@@ -770,6 +772,7 @@ export function VideoRoom() {
                     roomIdRef.current = roomId;
                     isInitiatorRef.current = initiator;
                     iceRestartAttemptsRef.current = 0;
+                    setRematchStatus("idle");
                     setOpponentNickname(matchedOpponentNickname || "Stranger");
                     setConnectionStatus("Connecting to opponent...");
 
@@ -875,6 +878,7 @@ export function VideoRoom() {
                 setRound(0);
                 setScores({ user: 0, opponent: 0 });
                 setMatchWinner(null);
+                setRematchStatus("idle");
                 setRoundHistory([]);
                 setLastRoundResult(null);
                 setCaptureError(null);
@@ -1029,6 +1033,44 @@ export function VideoRoom() {
                 setMatchWinner(normalizedWinner);
                 setConnectionStatus("Match Finished!");
             });
+
+            socket.on("rematch-requested", () => {
+                setRematchStatus("incoming");
+                setConnectionStatus("Opponent wants a rematch!");
+            });
+
+            socket.on("rematch-start", () => {
+                if (evaluationTimeoutRef.current !== null) {
+                    clearTimeout(evaluationTimeoutRef.current);
+                    evaluationTimeoutRef.current = null;
+                }
+                if (captureIntervalRef.current !== null) {
+                    clearInterval(captureIntervalRef.current);
+                    captureIntervalRef.current = null;
+                }
+                if (captureTimeoutRef.current !== null) {
+                    clearTimeout(captureTimeoutRef.current);
+                    captureTimeoutRef.current = null;
+                }
+                latestCoordinatesRef.current = null;
+                captureSamplesRef.current = [];
+                roundRef.current = 0;
+                setScores({ user: 0, opponent: 0 });
+                setRound(0);
+                setTimer(0);
+                setRoundHistory([]);
+                setLastRoundResult(null);
+                setMatchWinner(null);
+                setCaptureError(null);
+                setRematchStatus("idle");
+                setGamePhase("waiting");
+                setConnectionStatus("Rematch accepted! Starting soon...");
+            });
+
+            socket.on("rematch-declined", () => {
+                setRematchStatus("declined");
+                setConnectionStatus("Opponent declined the rematch.");
+            });
         };
 
         void startSessionAndSockets();
@@ -1041,9 +1083,21 @@ export function VideoRoom() {
         };
     }, [initLocalMedia, setupPeerConnection, teardownPeerConnection]);
 
+    // Action: Request or accept mutual rematch without tearing down WebRTC video
+    const handleRequestRematch = useCallback(() => {
+        if (!socketRef.current || !roomIdRef.current || rematchStatus === "waiting") {
+            return;
+        }
+        setRematchStatus("waiting");
+        socketRef.current.emit("rematch-request", { roomId: roomIdRef.current });
+    }, [rematchStatus]);
+
     // Action: Next Partner
     // Cuts the current call, immediately returns back to original proportions, and searches for a new partner
     const handleNext = () => {
+        if (rematchStatus === "incoming" && socketRef.current && roomIdRef.current) {
+            socketRef.current.emit("rematch-decline", { roomId: roomIdRef.current });
+        }
         teardownPeerConnection();
         roomIdRef.current = null;
         setCallState("searching");
@@ -1058,6 +1112,9 @@ export function VideoRoom() {
 
     // Action: Stop Calling / Matching
     const handleStop = () => {
+        if (rematchStatus === "incoming" && socketRef.current && roomIdRef.current) {
+            socketRef.current.emit("rematch-decline", { roomId: roomIdRef.current });
+        }
         teardownPeerConnection();
         roomIdRef.current = null;
         setCallState("stopped");
@@ -1081,6 +1138,9 @@ export function VideoRoom() {
 
     // Action: Leave Room completely
     const handleLeaveRoom = () => {
+        if (rematchStatus === "incoming" && socketRef.current && roomIdRef.current) {
+            socketRef.current.emit("rematch-decline", { roomId: roomIdRef.current });
+        }
         teardownPeerConnection();
         if (socketRef.current) {
             socketRef.current.disconnect();
@@ -1426,9 +1486,11 @@ export function VideoRoom() {
                             scores={scores}
                             lastRoundResult={lastRoundResult}
                             matchWinner={matchWinner}
+                            rematchStatus={rematchStatus}
                             connectionStatus={connectionStatus}
                             opponentNickname={opponentNickname}
                             onStartSearching={handleStartSearching}
+                            onRequestRematch={handleRequestRematch}
                             onNextOpponent={handleNext}
                         />
                     </section>

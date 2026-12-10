@@ -1269,6 +1269,40 @@
     color: var(--nb-muted);
 }
 
+.duel-rematch-badge {
+    margin-top: 2px;
+    animation: nbBounceSoft 1.8s ease-in-out infinite;
+}
+
+.duel-gameover-actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 2px;
+}
+
+.duel-rematch-btn,
+.duel-leave-match-btn {
+    max-width: 100%;
+}
+
+.duel-rematch-btn.is-waiting {
+    opacity: 0.78;
+    animation: nbPulseSoft 1.6s ease-in-out infinite;
+}
+
+.duel-rematch-btn.is-incoming {
+    animation: nbBounceSoft 1.5s ease-in-out infinite;
+}
+
+.duel-secondary-cta-face {
+    padding: 7px 15px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
 /* ==========================================================================
    BOTTOM CONTROL DOCK (Left: Stop/Next | Center: Empty | Right: SFX/Mic/Cam)
    ========================================================================== */
@@ -1747,6 +1781,8 @@
 [data-theme="dark"] .duel-gameover .duel-verdict-title,
 [data-theme="dark"] .duel-gameover .duel-subcopy,
 [data-theme="dark"] .duel-gameover .duel-final-score,
+[data-theme="dark"] .duel-gameover .duel-primary-cta-face,
+[data-theme="dark"] .duel-gameover .duel-secondary-cta-face,
 [data-theme="dark"] .arena-unmute-face {
     color: #111111;
 }
@@ -1927,6 +1963,17 @@
     }
     50% {
         transform: scale(0.8);
+    }
+}
+
+@keyframes nbPulseSoft {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.84;
+    }
+    50% {
+        transform: scale(0.98);
+        opacity: 0.68;
     }
 }
 
