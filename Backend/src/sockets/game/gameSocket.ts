@@ -1,7 +1,10 @@
 import { Server, Socket } from "socket.io";
 import {
     createGameRoom,
+    clearRoomTimeouts,
+    resetRoomForRematch,
     startNextRound,
+    startRoomWarmup,
     submitCoordinates,
     activeRooms,
     socketToRoom,
@@ -39,17 +42,10 @@ export default function registerGameSockets(io_server: Server) {
                 ? io_server.sockets.sockets.get(opponentId)
                 : undefined;
 
-            if (room?.roundTimeout) {
-                clearTimeout(room.roundTimeout);
-            }
-            if (room?.warmupTimeout) {
-                clearTimeout(room.warmupTimeout);
-            }
-            if (room?.blindTimeout) {
-                clearTimeout(room.blindTimeout);
-            }
-            if (room?.breakTimeout) {
-                clearTimeout(room.breakTimeout);
+            if (room) {
+                clearRoomTimeouts(room);
+                room.rematchRequests.delete(socket.id);
+                room.rematchRequests.clear();
             }
 
             activeRooms.delete(roomId);
@@ -67,10 +63,33 @@ export default function registerGameSockets(io_server: Server) {
             }
         };
 
+        const getAuthorizedRoom = (rawRoomId: unknown) => {
+            const roomId =
+                typeof rawRoomId === "string"
+                    ? rawRoomId
+                    : socketToRoom.get(socket.id);
+            if (!roomId || socketToRoom.get(socket.id) !== roomId) {
+                return null;
+            }
+            const room = activeRooms.get(roomId);
+            if (
+                !room ||
+                (room.player_1.id !== socket.id && room.player_2.id !== socket.id)
+            ) {
+                return null;
+            }
+            return room;
+        };
+
         console.log(`Player connected: socketId=${socket.id}, nickname=${socket.data.nickname}`);
 
         socket.on("find_match", () => {
             console.log(`[MATCHMAKING] 'find_match' received from ${socket.id} (${socket.data.nickname})`);
+            const existingRoomId = socketToRoom.get(socket.id);
+            if (existingRoomId && activeRooms.get(existingRoomId)?.status === "finished") {
+                cleanupRoom(true);
+            }
+
             if (waitingQueue.includes(socket.id) || socketToRoom.has(socket.id)) {
                 console.log(`[MATCHMAKING] Socket ${socket.id} already in queue or room`);
                 return;
@@ -192,21 +211,44 @@ export default function registerGameSockets(io_server: Server) {
             }
 
             if (room.status === "waiting" && room.player_1.isReady && room.player_2.isReady) {
-                room.status = "countdown";
-                const WARMUP_DURATION = 10;
-
-                io_server.to(roomId).emit("warmup_start", {
-                    durationSeconds: WARMUP_DURATION,
-                    message: `Connected! Game starts in ${WARMUP_DURATION}s... Say hello and get ready!`,
-                });
-
-                room.warmupTimeout = setTimeout(() => {
-                    const currentRoom = activeRooms.get(roomId);
-                    if (currentRoom && currentRoom.status === "countdown") {
-                        startNextRound(roomId, io_server);
-                    }
-                }, WARMUP_DURATION * 1000);
+                startRoomWarmup(roomId, io_server);
             }
+        });
+
+        socket.on("rematch-request", (payload?: { roomId?: string }) => {
+            const room = getAuthorizedRoom(payload?.roomId);
+            if (!room) return;
+
+            if (room.rematchRequests.has(socket.id)) {
+                return;
+            }
+
+            room.rematchRequests.add(socket.id);
+
+            const bothPlayersRequested =
+                room.rematchRequests.has(room.player_1.id) &&
+                room.rematchRequests.has(room.player_2.id);
+
+            if (bothPlayersRequested) {
+                resetRoomForRematch(room);
+                io_server.to(room.roomId).emit("rematch-start");
+                startRoomWarmup(room.roomId, io_server);
+                return;
+            }
+
+            socket.to(room.roomId).emit("rematch-requested", {
+                roomId: room.roomId,
+            });
+        });
+
+        socket.on("rematch-decline", (payload?: { roomId?: string }) => {
+            const room = getAuthorizedRoom(payload?.roomId);
+            if (!room) return;
+
+            room.rematchRequests.clear();
+            socket.to(room.roomId).emit("rematch-declined", {
+                roomId: room.roomId,
+            });
         });
 
     });
