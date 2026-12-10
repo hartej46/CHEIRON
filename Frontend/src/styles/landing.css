@@ -76,7 +76,7 @@
 
 [data-theme="dark"] .landing-brand-ring,
 [data-theme="dark"] .status-indicator-dot {
-    border-color: #111116;
+    border-color: #0e1017;
 }
 
 [data-theme="dark"] .landing-brand-name,
@@ -89,7 +89,7 @@
 [data-theme="dark"] .move-btn-face,
 [data-theme="dark"] .hardware-status-inner.granted,
 [data-theme="dark"] .hardware-status-inner.requesting {
-    color: #111116;
+    color: #0e1017;
 }
 
 [data-theme="dark"] .sim-pod-label {
@@ -151,8 +151,8 @@
 }
 
 [data-theme="dark"] .landing-doodles-layer {
-    opacity: 0.55;
-    filter: saturate(0.85);
+    opacity: 0.9;
+    filter: none;
 }
 
 /* Keep top-right decorative blob away from navigation controls */

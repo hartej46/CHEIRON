@@ -1767,11 +1767,11 @@
 }
 
 [data-theme="dark"] .arena-doodles-layer {
-    opacity: 0.62;
-    filter: saturate(0.9);
+    opacity: 0.9;
+    filter: none;
 }
 
-/* Keep crisp dark #111116 ink inside bright pastel pills/buttons regardless of theme */
+/* Keep crisp dark #0e1017 ink inside bright pastel pills/buttons regardless of theme */
 [data-theme="dark"] .arena-brand-name,
 [data-theme="dark"] .arena-brand-status,
 [data-theme="dark"] .scorecard-label-inner,
@@ -1792,13 +1792,13 @@
 [data-theme="dark"] .duel-gameover .duel-secondary-cta-face,
 [data-theme="dark"] .nb-theme-toggle-face.is-dark,
 [data-theme="dark"] .arena-unmute-face {
-    color: #111116;
+    color: #0e1017;
 }
 
 [data-theme="dark"] .arena-brand-dot,
 [data-theme="dark"] .arena-profile-avatar,
 [data-theme="dark"] .arena-blackout-icon {
-    border-color: #111116;
+    border-color: #0e1017;
 }
 
 [data-theme="dark"] .scorecard-side {
@@ -1822,15 +1822,15 @@
 
 [data-theme="dark"] .scorecard-outcome-tag.win,
 [data-theme="dark"] .scorecard-outcome-tag.loss {
-    border-color: #111116;
-    color: #111116;
+    border-color: #0e1017;
+    color: #0e1017;
 }
 
 [data-theme="dark"] .scorecard-side.is-winner .scorecard-player-name,
 [data-theme="dark"] .scorecard-side.is-winner .scorecard-num,
 [data-theme="dark"] .scorecard-side.is-loser .scorecard-player-name,
 [data-theme="dark"] .scorecard-side.is-loser .scorecard-num {
-    color: #111116;
+    color: #0e1017;
 }
 
 [data-theme="dark"] .arena-video-viewport {
@@ -1871,40 +1871,40 @@
 }
 
 [data-theme="dark"] .arena-blackout-card {
-    border-color: #e6dfd1;
+    border-color: #0e1017;
     box-shadow: 4px 4px 0px 0px var(--arcade-shadow-amber);
 }
 
 [data-theme="dark"] .duel-phase-chip {
-    border-color: #e6dfd1;
-    box-shadow: 4px 4px 0px 0px var(--arcade-shadow-lavender);
-    color: #111116;
+    border-color: #0e1017;
+    box-shadow: 3px 3px 0px 0px #0e1017;
+    color: #0e1017;
 }
 
 [data-theme="dark"] .duel-phase-chip.chip-coral {
-    color: #111116;
+    color: #0e1017;
 }
 
 [data-theme="dark"] .duel-phase-chip.chip-white,
 [data-theme="dark"] .duel-final-score {
     background: #f2ede4;
-    color: #111116;
-    border-color: #e6dfd1;
-    box-shadow: 4px 4px 0px 0px var(--arcade-shadow-teal);
+    color: #0e1017;
+    border-color: #0e1017;
+    box-shadow: 3px 3px 0px 0px #0e1017;
 }
 
 [data-theme="dark"] .duel-blackout .duel-scan-orb,
 [data-theme="dark"] .duel-reveal .duel-eval-spinner,
 [data-theme="dark"] .duel-gameover .duel-trophy-badge {
     background: #f2ede4;
-    border-color: #e6dfd1;
-    box-shadow: 4px 4px 0px 0px var(--arcade-shadow-amber);
+    border-color: #0e1017;
+    box-shadow: 3px 3px 0px 0px #0e1017;
 }
 
 [data-theme="dark"] .duel-verdict-pill {
-    border-color: #e6dfd1;
-    box-shadow: 4px 4px 0px 0px var(--arcade-shadow-teal);
-    color: #111116;
+    border-color: #0e1017;
+    box-shadow: 3px 3px 0px 0px var(--arcade-shadow-teal);
+    color: #0e1017;
 }
 
 [data-theme="dark"] .move-label.role-winner {
@@ -1916,21 +1916,21 @@
 [data-theme="dark"] .arena-scan-badge,
 [data-theme="dark"] .arena-capture-toast,
 [data-theme="dark"] .arena-media-error {
-    border-color: #e6dfd1;
-    box-shadow: 4px 4px 0px 0px var(--arcade-shadow-amber);
+    border-color: #0e1017;
+    box-shadow: 3px 3px 0px 0px var(--arcade-shadow-amber);
 }
 
 [data-theme="dark"] .arena-card-outcome-pill.win,
 [data-theme="dark"] .arena-card-outcome-pill.loss,
 [data-theme="dark"] .arena-live-pill,
 [data-theme="dark"] .arena-scan-badge {
-    color: #111116;
+    color: #0e1017;
 }
 
 [data-theme="dark"] .dock-sfx-slider,
 [data-theme="dark"] .dock-sfx-slider::-webkit-slider-thumb,
 [data-theme="dark"] .dock-sfx-slider::-moz-range-thumb {
-    border-color: #111116;
+    border-color: #0e1017;
 }
 
 [data-theme="dark"] .dock-sfx-slider::-webkit-slider-thumb,
@@ -1944,7 +1944,7 @@
 
 [data-theme="dark"] .dock-toggle-pill.is-off .dock-switch-track,
 [data-theme="dark"] .dock-switch-thumb {
-    border-color: #111116;
+    border-color: #0e1017;
 }
 
 [data-theme="dark"] .dock-sfx-btn.is-muted {

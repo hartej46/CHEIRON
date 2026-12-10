@@ -1230,6 +1230,7 @@ export function VideoRoom() {
                     <SketchSurface
                         fill={neutralSurfaceFill}
                         shadow={5}
+                        shadowColor={isDark ? "#FBBF24" : undefined}
                         radius={16}
                         seed="scorecard-body"
                         className="scorecard-body"
@@ -1402,7 +1403,9 @@ export function VideoRoom() {
                         as="article"
                         fill={localCardFill}
                         onPastel={isUserRoundWinner || isUserRoundLoser}
+                        stroke={isDark ? "#E6DFD1" : undefined}
                         shadow={6}
+                        shadowColor={isDark ? "#2DD4BF" : undefined}
                         radius={20}
                         seed="local-video-card"
                         className={`arena-video-card card-local ${
@@ -1504,7 +1507,9 @@ export function VideoRoom() {
                         as="article"
                         fill={remoteCardFill}
                         onPastel={isOpponentRoundWinner || isOpponentRoundLoser}
+                        stroke={isDark ? "#E6DFD1" : undefined}
                         shadow={6}
+                        shadowColor={isDark ? "#FB7185" : undefined}
                         radius={20}
                         seed="remote-video-card"
                         className={`arena-video-card card-remote ${
@@ -1634,21 +1639,23 @@ export function VideoRoom() {
                         <SketchButton
                             fill="#4ECDC4"
                             onPastel={true}
-                            shadow={4}
+                            shadow={isDark ? 3 : 4}
+                            shadowColor={isDark ? "#2DD4BF" : undefined}
                             radius={12}
                             seed="dock-start"
                             onClick={handleStartSearching}
                             className="dock-btn dock-btn-start"
                             faceClassName="dock-btn-face"
                         >
-                            <Play size={15} fill="#111111" strokeWidth={2.2} />
+                            <Play size={15} fill={isDark ? "#0E1017" : "#111111"} strokeWidth={2.2} />
                             <span>find partner</span>
                         </SketchButton>
                     ) : (
                         <SketchButton
                             fill="#E8635A"
                             onPastel={true}
-                            shadow={4}
+                            shadow={isDark ? 3 : 4}
+                            shadowColor={isDark ? "#FB7185" : undefined}
                             radius={12}
                             seed="dock-stop"
                             onClick={handleStop}
@@ -1658,8 +1665,8 @@ export function VideoRoom() {
                         >
                             <Square
                                 size={14}
-                                fill={isDark ? "#111116" : "#FFFFFF"}
-                                stroke={isDark ? "#111116" : "#FFFFFF"}
+                                fill={isDark ? "#0E1017" : "#FFFFFF"}
+                                stroke={isDark ? "#0E1017" : "#FFFFFF"}
                             />
                             <span>stop</span>
                         </SketchButton>
@@ -1668,7 +1675,8 @@ export function VideoRoom() {
                     <SketchButton
                         fill="#FFE566"
                         onPastel={true}
-                        shadow={4}
+                        shadow={isDark ? 3 : 4}
+                        shadowColor={isDark ? "#FBBF24" : undefined}
                         radius={12}
                         seed="dock-next"
                         onClick={handleNext}
@@ -1676,7 +1684,7 @@ export function VideoRoom() {
                         faceClassName="dock-btn-face"
                         title="Skip to Next Partner"
                     >
-                        <SkipForward size={15} fill="#111111" strokeWidth={2.2} />
+                        <SkipForward size={15} fill={isDark ? "#0E1017" : "#111111"} strokeWidth={2.2} />
                         <span>next</span>
                     </SketchButton>
                 </div>
@@ -1689,6 +1697,7 @@ export function VideoRoom() {
                         fill="#C4B5FD"
                         onPastel={true}
                         shadow={3}
+                        shadowColor={isDark ? "#C084FC" : undefined}
                         radius={999}
                         seed="dock-sfx"
                         className="dock-sfx-group"
@@ -1723,7 +1732,8 @@ export function VideoRoom() {
                     <SketchButton
                         fill={isMicMuted ? "#F9A8B8" : neutralSurfaceFill}
                         onPastel={isMicMuted}
-                        shadow={4}
+                        shadow={isDark ? 3 : 4}
+                        shadowColor={isDark ? (isMicMuted ? "#FB7185" : "#E6DFD1") : undefined}
                         radius={12}
                         seed="dock-mic"
                         onClick={toggleMic}
@@ -1745,7 +1755,8 @@ export function VideoRoom() {
                     <SketchButton
                         fill={isCameraOff ? "#F9A8B8" : neutralSurfaceFill}
                         onPastel={isCameraOff}
-                        shadow={4}
+                        shadow={isDark ? 3 : 4}
+                        shadowColor={isDark ? (isCameraOff ? "#FB7185" : "#E6DFD1") : undefined}
                         radius={12}
                         seed="dock-camera"
                         onClick={toggleCamera}

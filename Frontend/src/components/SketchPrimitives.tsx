@@ -256,7 +256,7 @@ export const SketchSurface: React.FC<SketchSurfaceProps> = ({
     const { ref, size } = useElementSize<HTMLElement>();
 
     const resolvedFill = fill ?? (isDark ? "#161925" : "#FFFFFF");
-    const defaultStroke = isDark ? "#E6DFD1" : "#111111";
+    const defaultStroke = isDark ? (onPastel ? "#0E1017" : "#E6DFD1") : "#111111";
     const defaultShadow = isDark ? resolveDarkArcadeShadow(resolvedFill, onPastel) : "#111111";
     const resolvedStroke = stroke ?? defaultStroke;
     const resolvedShadow = shadowColor ?? defaultShadow;
@@ -358,7 +358,7 @@ export const SketchButton: React.FC<SketchButtonProps> = ({
     const { isDark } = useTheme();
     const { ref, size } = useElementSize<HTMLButtonElement>();
 
-    const defaultStroke = isDark ? "#E6DFD1" : "#111111";
+    const defaultStroke = isDark ? (onPastel ? "#0E1017" : "#E6DFD1") : "#111111";
     const defaultShadow = isDark ? resolveDarkArcadeShadow(fill, onPastel) : "#111111";
     const resolvedStroke = stroke ?? defaultStroke;
     const resolvedShadow = shadowColor ?? defaultShadow;

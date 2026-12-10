@@ -76,8 +76,8 @@ export function LandingPage({ onStart }: LandingPageProps) {
     const subCardFill = isDark ? "#0B0D13" : "#FAFADF";
     const inputSurfaceFill = isDark ? "#0B0D13" : "#FFFFFF";
     const simStageFill = isDark ? "#0B0D13" : "#FAFADF";
-    const simLeftPodFill = isDark ? "#161925" : "#FFF8EE";
-    const simRightPodFill = isDark ? "#161925" : "#F5F1FF";
+    const simLeftPodFill = isDark ? "#0B0D13" : "#FFF8EE";
+    const simRightPodFill = isDark ? "#0B0D13" : "#F5F1FF";
 
     // Poll backend health status
     useEffect(() => {
@@ -458,7 +458,8 @@ export function LandingPage({ onStart }: LandingPageProps) {
                     <SketchSurface
                         as="div"
                         fill={cardSurfaceFill}
-                        shadow={5}
+                        shadow={isDark ? 6 : 5}
+                        shadowColor={isDark ? "#2DD4BF" : undefined}
                         radius={22}
                         seed="landing-setup-card"
                         bow={1.6}
@@ -646,6 +647,7 @@ export function LandingPage({ onStart }: LandingPageProps) {
                             as="div"
                             fill={cardSurfaceFill}
                             shadow={6}
+                            shadowColor={isDark ? "#FBBF24" : undefined}
                             radius={24}
                             seed="landing-sim-card"
                             bow={1.8}
@@ -657,6 +659,7 @@ export function LandingPage({ onStart }: LandingPageProps) {
                                 as="div"
                                 fill={simStageFill}
                                 shadow={3}
+                                shadowColor={isDark ? "#FBBF24" : undefined}
                                 radius={18}
                                 seed="landing-sim-score"
                                 bow={1.2}
@@ -693,6 +696,7 @@ export function LandingPage({ onStart }: LandingPageProps) {
                                 as="div"
                                 fill={simStageFill}
                                 shadow={3}
+                                shadowColor={isDark ? "#C084FC" : undefined}
                                 radius={20}
                                 seed="landing-sim-stage"
                                 bow={1.4}
@@ -704,6 +708,7 @@ export function LandingPage({ onStart }: LandingPageProps) {
                                         as="div"
                                         fill={simLeftPodFill}
                                         shadow={3}
+                                        shadowColor={isDark ? "#2DD4BF" : undefined}
                                         radius={16}
                                         seed="sim-pod-left"
                                         bow={1.2}
@@ -852,6 +857,7 @@ export function LandingPage({ onStart }: LandingPageProps) {
                                         as="div"
                                         fill={simRightPodFill}
                                         shadow={3}
+                                        shadowColor={isDark ? "#FB7185" : undefined}
                                         radius={16}
                                         seed="sim-pod-right"
                                         bow={1.2}

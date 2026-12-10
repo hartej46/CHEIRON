@@ -402,6 +402,7 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
             <SketchSurface
                 fill={neutralCardFill}
                 shadow={5}
+                shadowColor={isDark ? "#C084FC" : undefined}
                 radius={20}
                 seed="duel-idle"
                 className="duel-sketch-card"
@@ -468,13 +469,15 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
                 {callState === "stopped" && (
                     <SketchButton
                         fill="#4ECDC4"
-                        shadow={4}
+                        onPastel={true}
+                        shadow={isDark ? 3 : 4}
+                        shadowColor={isDark ? "#2DD4BF" : undefined}
                         radius={12}
                         seed="duel-start-btn"
                         onClick={onStartSearching}
                         faceClassName="duel-primary-cta-face"
                     >
-                        <Play size={14} fill="#111111" />
+                        <Play size={14} fill={isDark ? "#0E1017" : "#111111"} />
                         <span>find partner</span>
                     </SketchButton>
                 )}
@@ -488,6 +491,7 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
             <SketchSurface
                 fill={neutralCardFill}
                 shadow={5}
+                shadowColor={isDark ? "#C084FC" : undefined}
                 radius={20}
                 seed="duel-warmup"
                 className="duel-sketch-card"
@@ -515,6 +519,7 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
             <SketchSurface
                 fill={neutralCardFill}
                 shadow={5}
+                shadowColor={isDark ? "#C084FC" : undefined}
                 radius={20}
                 seed="duel-countdown"
                 className="duel-sketch-card"
@@ -616,7 +621,17 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
                 <SketchSurface
                     fill={cardFill}
                     onPastel={true}
-                    shadow={6}
+                    stroke={isDark ? "#E6DFD1" : undefined}
+                    shadow={isDark ? 5 : 6}
+                    shadowColor={
+                        isDark
+                            ? matchWinner === "user"
+                                ? "#2DD4BF"
+                                : matchWinner === "opponent"
+                                  ? "#FB7185"
+                                  : "#FBBF24"
+                            : undefined
+                    }
                     radius={20}
                     seed="duel-gameover"
                     className="duel-sketch-card"
@@ -661,7 +676,8 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
                                     : "#FFFFFF"
                             }
                             onPastel={true}
-                            shadow={4}
+                            shadow={isDark ? 3 : 4}
+                            shadowColor={isDark ? "#0E1017" : undefined}
                             radius={12}
                             seed="duel-rematch"
                             disabled={rematchStatus === "waiting"}
@@ -697,6 +713,7 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
                             fill="#FAFADF"
                             onPastel={true}
                             shadow={3}
+                            shadowColor={isDark ? "#0E1017" : undefined}
                             radius={12}
                             seed="duel-next-opp"
                             onClick={onNextOpponent}
@@ -851,6 +868,7 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
                 <SketchSurface
                     fill={neutralCardFill}
                     shadow={5}
+                    shadowColor={isDark ? "#C084FC" : undefined}
                     radius={20}
                     seed={`clash-${roundKey}`}
                     className="duel-sketch-card clash-card-overflow"
