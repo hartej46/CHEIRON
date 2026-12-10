@@ -35,32 +35,33 @@
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Dark Brut Theme Override */
+/* Dark Brut Theme Override — Midnight Arcade */
 [data-theme="dark"] #root > main.cheiron-landing,
 [data-theme="dark"] .cheiron-landing {
-    --nb-canvas: #1c1b22;
-    --nb-surface: #25242e;
-    --nb-surface-muted: #2d2c38;
-    --nb-ink: #f0ece1;
-    --nb-ink-muted: #a6a2b3;
-    --nb-line: #454252;
+    --nb-canvas: #0e1017;
+    --nb-surface: #161925;
+    --nb-surface-muted: #0b0d13;
+    --nb-ink: #f2ede4;
+    --nb-ink-muted: #9499ad;
+    --nb-line: #e6dfd1;
     --nb-pastel-ink: #111116;
 }
 
 [data-theme="dark"] .landing-status-dot-btn {
-    border-color: #454252;
-    box-shadow: 2px 2px 0px 0px #000000;
+    border-color: #e6dfd1;
+    background: #161925;
+    box-shadow: 4px 4px 0px 0px var(--arcade-shadow-teal);
 }
 
 [data-theme="dark"] .hardware-preview-viewport {
-    border-color: #454252;
-    box-shadow: 3px 3px 0px 0px #000000;
-    background: #1c1b22;
+    border-color: #e6dfd1;
+    box-shadow: 4px 4px 0px 0px var(--arcade-shadow-teal);
+    background: #0b0d13;
 }
 
 [data-theme="dark"] .sim-pod-viewport {
-    border-color: #454252;
-    background: #1c1b22;
+    border-color: #e6dfd1;
+    background: #0b0d13;
 }
 
 [data-theme="dark"] .sim-avatar-circle,
@@ -68,14 +69,14 @@
 [data-theme="dark"] .sim-tag,
 [data-theme="dark"] .hardware-ready-tag,
 [data-theme="dark"] .checking-eyebrow {
-    border-color: #000000;
-    box-shadow: 2px 2px 0px 0px #000000;
+    border-color: #e6dfd1;
+    box-shadow: 4px 4px 0px 0px var(--arcade-shadow-amber);
     color: #111116;
 }
 
 [data-theme="dark"] .landing-brand-ring,
 [data-theme="dark"] .status-indicator-dot {
-    border-color: #000000;
+    border-color: #111116;
 }
 
 [data-theme="dark"] .landing-brand-name,
@@ -92,7 +93,7 @@
 }
 
 [data-theme="dark"] .sim-pod-label {
-    border-top-color: #454252;
+    border-top-color: rgba(230, 223, 209, 0.25);
 }
 
 /* Override App.css legacy dark backdrop & focus outline */
@@ -137,7 +138,7 @@
 }
 
 [data-theme="dark"] .landing-paper-dots {
-    background-image: radial-gradient(rgba(255, 245, 220, 0.06) 1.15px, transparent 1.15px);
+    background-image: radial-gradient(rgba(230, 223, 209, 0.07) 1.15px, transparent 1.15px);
 }
 
 .landing-doodles-layer {
@@ -514,7 +515,7 @@
 }
 
 [data-theme="dark"] .landing-hardware-section {
-    border-top-color: #454252;
+    border-top-color: rgba(230, 223, 209, 0.25);
 }
 
 .hardware-box-header {

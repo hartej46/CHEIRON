@@ -1754,21 +1754,21 @@
 
 [data-theme="dark"] #root > main.arena-page,
 [data-theme="dark"] .arena-page {
-    --nb-bg: #1c1b22;
-    --nb-surface: #25242e;
-    --nb-surface-2: #2d2c38;
-    --nb-ink: #f0ece1;
-    --nb-line: #454252;
-    --nb-muted: #a6a2b3;
+    --nb-bg: #0e1017;
+    --nb-surface: #161925;
+    --nb-surface-2: #0b0d13;
+    --nb-ink: #f2ede4;
+    --nb-line: #e6dfd1;
+    --nb-muted: #9499ad;
 }
 
 [data-theme="dark"] .arena-paper-dots {
-    background-image: radial-gradient(rgba(255, 245, 220, 0.06) 1.15px, transparent 1.15px);
+    background-image: radial-gradient(rgba(230, 223, 209, 0.07) 1.15px, transparent 1.15px);
 }
 
 [data-theme="dark"] .arena-doodles-layer {
-    opacity: 0.52;
-    filter: saturate(0.82);
+    opacity: 0.62;
+    filter: saturate(0.9);
 }
 
 /* Keep crisp dark #111116 ink inside bright pastel pills/buttons regardless of theme */
@@ -1798,31 +1798,31 @@
 [data-theme="dark"] .arena-brand-dot,
 [data-theme="dark"] .arena-profile-avatar,
 [data-theme="dark"] .arena-blackout-icon {
-    border-color: #000000;
+    border-color: #111116;
 }
 
 [data-theme="dark"] .scorecard-side {
-    border-color: #454252;
+    border-color: #e6dfd1;
 }
 
 [data-theme="dark"] .scorecard-side.side-you,
 [data-theme="dark"] .scorecard-side.side-opponent {
-    background: #2d2c38;
+    background: #0b0d13;
 }
 
 [data-theme="dark"] .scorecard-side.is-winner {
     background: var(--nb-teal);
-    border-color: #000000;
+    border-color: #e6dfd1;
 }
 
 [data-theme="dark"] .scorecard-side.is-loser {
     background: var(--nb-pink);
-    border-color: #000000;
+    border-color: #e6dfd1;
 }
 
 [data-theme="dark"] .scorecard-outcome-tag.win,
 [data-theme="dark"] .scorecard-outcome-tag.loss {
-    border-color: #000000;
+    border-color: #111116;
     color: #111116;
 }
 
@@ -1833,47 +1833,51 @@
     color: #111116;
 }
 
+[data-theme="dark"] .arena-video-viewport {
+    background: #0b0d13;
+    border-color: #e6dfd1;
+}
+
 [data-theme="dark"] .scorecard-round-text,
-[data-theme="dark"] .arena-video-viewport,
 [data-theme="dark"] .placeholder-icon-circle,
 [data-theme="dark"] .arena-remote-empty-icon,
 [data-theme="dark"] .arena-name-pill,
 [data-theme="dark"] .arena-name-tag-role,
 [data-theme="dark"] .clash-move-pair {
-    border-color: #454252;
-    color: #f0ece1;
+    border-color: #e6dfd1;
+    color: #f2ede4;
 }
 
 [data-theme="dark"] .scorecard-round-text,
 [data-theme="dark"] .placeholder-icon-circle,
 [data-theme="dark"] .arena-remote-empty-icon,
 [data-theme="dark"] .arena-name-pill {
-    box-shadow: 2px 2px 0px 0px #000000;
+    box-shadow: 3px 3px 0px 0px var(--arcade-shadow-teal);
 }
 
 [data-theme="dark"] .arena-camera-off-placeholder,
 [data-theme="dark"] .arena-remote-empty {
-    background: #2d2c38;
-    color: #f0ece1;
+    background: #0b0d13;
+    color: #f2ede4;
 }
 
 [data-theme="dark"] .placeholder-icon-circle,
 [data-theme="dark"] .arena-remote-empty-icon {
-    background: #25242e;
+    background: #161925;
 }
 
 [data-theme="dark"] .arena-blackout-curtain {
-    background-color: #1c1b22;
+    background-color: #0b0d13;
 }
 
 [data-theme="dark"] .arena-blackout-card {
-    border-color: #000000;
-    box-shadow: 4px 4px 0px 0px #000000;
+    border-color: #e6dfd1;
+    box-shadow: 4px 4px 0px 0px var(--arcade-shadow-amber);
 }
 
 [data-theme="dark"] .duel-phase-chip {
-    border-color: #000000;
-    box-shadow: 2px 2px 0px 0px #000000;
+    border-color: #e6dfd1;
+    box-shadow: 4px 4px 0px 0px var(--arcade-shadow-lavender);
     color: #111116;
 }
 
@@ -1883,28 +1887,28 @@
 
 [data-theme="dark"] .duel-phase-chip.chip-white,
 [data-theme="dark"] .duel-final-score {
-    background: #f0ece1;
+    background: #f2ede4;
     color: #111116;
-    border-color: #000000;
-    box-shadow: 2px 2px 0px 0px #000000;
+    border-color: #e6dfd1;
+    box-shadow: 4px 4px 0px 0px var(--arcade-shadow-teal);
 }
 
 [data-theme="dark"] .duel-blackout .duel-scan-orb,
 [data-theme="dark"] .duel-reveal .duel-eval-spinner,
 [data-theme="dark"] .duel-gameover .duel-trophy-badge {
-    background: #f0ece1;
-    border-color: #000000;
-    box-shadow: 3px 3px 0px 0px #000000;
+    background: #f2ede4;
+    border-color: #e6dfd1;
+    box-shadow: 4px 4px 0px 0px var(--arcade-shadow-amber);
 }
 
 [data-theme="dark"] .duel-verdict-pill {
-    border-color: #000000;
-    box-shadow: 2px 2px 0px 0px #000000;
+    border-color: #e6dfd1;
+    box-shadow: 4px 4px 0px 0px var(--arcade-shadow-teal);
     color: #111116;
 }
 
 [data-theme="dark"] .move-label.role-winner {
-    color: #f0ece1;
+    color: #f2ede4;
 }
 
 [data-theme="dark"] .arena-card-outcome-pill,
@@ -1912,8 +1916,8 @@
 [data-theme="dark"] .arena-scan-badge,
 [data-theme="dark"] .arena-capture-toast,
 [data-theme="dark"] .arena-media-error {
-    border-color: #000000;
-    box-shadow: 2px 2px 0px 0px #000000;
+    border-color: #e6dfd1;
+    box-shadow: 4px 4px 0px 0px var(--arcade-shadow-amber);
 }
 
 [data-theme="dark"] .arena-card-outcome-pill.win,
@@ -1926,21 +1930,21 @@
 [data-theme="dark"] .dock-sfx-slider,
 [data-theme="dark"] .dock-sfx-slider::-webkit-slider-thumb,
 [data-theme="dark"] .dock-sfx-slider::-moz-range-thumb {
-    border-color: #000000;
+    border-color: #111116;
 }
 
 [data-theme="dark"] .dock-sfx-slider::-webkit-slider-thumb,
 [data-theme="dark"] .dock-sfx-slider::-moz-range-thumb {
-    box-shadow: 1.5px 1.5px 0px 0px #000000;
+    box-shadow: 2px 2px 0px 0px var(--arcade-shadow-coral);
 }
 
 [data-theme="dark"] .dock-toggle-pill:not(.is-off) .dock-switch-track {
-    border-color: #454252;
+    border-color: #e6dfd1;
 }
 
 [data-theme="dark"] .dock-toggle-pill.is-off .dock-switch-track,
 [data-theme="dark"] .dock-switch-thumb {
-    border-color: #000000;
+    border-color: #111116;
 }
 
 [data-theme="dark"] .dock-sfx-btn.is-muted {
@@ -1948,10 +1952,10 @@
 }
 
 [data-theme="dark"] .profile-modal-card.is-neobrutal {
-    background: #25242e;
-    border-color: #454252;
-    box-shadow: 6px 6px 0px 0px #000000;
-    color: #f0ece1;
+    background: #161925;
+    border-color: #e6dfd1;
+    box-shadow: 6px 6px 0px 0px var(--arcade-shadow-lavender);
+    color: #f2ede4;
 }
 
 [data-theme="dark"] .profile-modal-card.is-neobrutal .modal-heading,
@@ -1960,35 +1964,35 @@
 [data-theme="dark"] .profile-modal-card.is-neobrutal .section-block-title,
 [data-theme="dark"] .profile-modal-card.is-neobrutal .form-label,
 [data-theme="dark"] .profile-modal-card.is-neobrutal .profile-status-badge.status-online {
-    color: #f0ece1;
+    color: #f2ede4;
 }
 
 [data-theme="dark"] .profile-modal-card.is-neobrutal .modal-sub,
 [data-theme="dark"] .profile-modal-card.is-neobrutal .section-block-desc,
 [data-theme="dark"] .profile-modal-card.is-neobrutal .profile-meta-row {
-    color: #a6a2b3;
+    color: #9499ad;
 }
 
 [data-theme="dark"] .profile-modal-card.is-neobrutal .profile-session-card,
 [data-theme="dark"] .profile-modal-card.is-neobrutal .form-input,
 [data-theme="dark"] .profile-modal-card.is-neobrutal .modal-close-btn,
 [data-theme="dark"] .profile-modal-card.is-neobrutal .btn-secondary-action {
-    background: #2d2c38;
-    border-color: #454252;
-    box-shadow: 3px 3px 0px 0px #000000;
-    color: #f0ece1;
+    background: #0b0d13;
+    border-color: #e6dfd1;
+    box-shadow: 4px 4px 0px 0px var(--arcade-shadow-teal);
+    color: #f2ede4;
 }
 
 [data-theme="dark"] .profile-modal-card.is-neobrutal .profile-section-block {
-    border-top-color: #454252;
+    border-top-color: rgba(230, 223, 209, 0.24);
 }
 
 [data-theme="dark"] .profile-modal-card.is-neobrutal .btn-primary-action,
 [data-theme="dark"] .profile-modal-card.is-neobrutal .btn-danger-outline,
 [data-theme="dark"] .profile-modal-card.is-neobrutal .delete-confirm-box,
 [data-theme="dark"] .profile-modal-card.is-neobrutal .btn-danger-confirm {
-    border-color: #000000;
-    box-shadow: 3px 3px 0px 0px #000000;
+    border-color: #e6dfd1;
+    box-shadow: 4px 4px 0px 0px var(--arcade-shadow-amber);
 }
 
 /* ==========================================================================

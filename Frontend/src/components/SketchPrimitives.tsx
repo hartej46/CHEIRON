@@ -222,6 +222,15 @@ interface SketchSurfaceProps {
  * Hand-drawn Neobrutalist card/container with organic wobbly pencil/ink outlines
  * and hard zero-blur offset shadow rendered cleanly behind children.
  */
+function resolveDarkArcadeShadow(fill: string | undefined, onPastel: boolean): string {
+    const normalized = fill?.toUpperCase();
+    if (normalized === "#4ECDC4") return "#2DD4BF";
+    if (normalized === "#FFE566") return "#FBBF24";
+    if (normalized === "#C4B5FD") return "#C084FC";
+    if (normalized === "#E8635A" || normalized === "#F9A8B8") return "#FB7185";
+    return onPastel ? "#FBBF24" : "#2DD4BF";
+}
+
 export const SketchSurface: React.FC<SketchSurfaceProps> = ({
     children,
     as: Tag = "div",
@@ -246,9 +255,9 @@ export const SketchSurface: React.FC<SketchSurfaceProps> = ({
     const { isDark } = useTheme();
     const { ref, size } = useElementSize<HTMLElement>();
 
-    const resolvedFill = fill ?? (isDark ? "#25242E" : "#FFFFFF");
-    const defaultStroke = onPastel ? (isDark ? "#000000" : "#111111") : isDark ? "#454252" : "#111111";
-    const defaultShadow = isDark ? "#000000" : "#111111";
+    const resolvedFill = fill ?? (isDark ? "#161925" : "#FFFFFF");
+    const defaultStroke = isDark ? "#E6DFD1" : "#111111";
+    const defaultShadow = isDark ? resolveDarkArcadeShadow(resolvedFill, onPastel) : "#111111";
     const resolvedStroke = stroke ?? defaultStroke;
     const resolvedShadow = shadowColor ?? defaultShadow;
 
@@ -349,8 +358,8 @@ export const SketchButton: React.FC<SketchButtonProps> = ({
     const { isDark } = useTheme();
     const { ref, size } = useElementSize<HTMLButtonElement>();
 
-    const defaultStroke = onPastel ? (isDark ? "#000000" : "#111111") : isDark ? "#454252" : "#111111";
-    const defaultShadow = isDark ? "#000000" : "#111111";
+    const defaultStroke = isDark ? "#E6DFD1" : "#111111";
+    const defaultShadow = isDark ? resolveDarkArcadeShadow(fill, onPastel) : "#111111";
     const resolvedStroke = stroke ?? defaultStroke;
     const resolvedShadow = shadowColor ?? defaultShadow;
 
@@ -457,7 +466,7 @@ export const SketchDivider: React.FC<SketchDividerProps> = ({
     className = "",
 }) => {
     const { isDark } = useTheme();
-    const resolvedColor = color ?? (isDark ? "#454252" : "#111111");
+    const resolvedColor = color ?? (isDark ? "#E6DFD1" : "#111111");
 
     if (orientation === "vertical") {
         const d =
@@ -520,10 +529,17 @@ interface SketchPipProps {
  */
 export const SketchRoundPip: React.FC<SketchPipProps> = ({ outcome, isCurrent, index }) => {
     const { isDark } = useTheme();
-    const isColored = Boolean(outcome || isCurrent);
-    const ink = isDark ? (isColored ? "#000000" : "#454252") : "#111111";
-    const shadowInk = isDark ? "#000000" : "#111111";
-    const emptyFill = isDark ? "#2D2C38" : "#FFFFFF";
+    const ink = isDark ? "#E6DFD1" : "#111111";
+    const shadowInk = isDark
+        ? outcome === "opponent"
+            ? "#FB7185"
+            : outcome === "draw"
+              ? "#C084FC"
+              : isCurrent
+                ? "#FBBF24"
+                : "#2DD4BF"
+        : "#111111";
+    const emptyFill = isDark ? "#0B0D13" : "#FFFFFF";
     const fill =
         outcome === "user"
             ? "#4ECDC4"
@@ -620,7 +636,7 @@ export const SketchSquiggleUnderline: React.FC<{ color?: string; className?: str
             <path
                 d="M4 11 Q 38 3, 74 10 T 146 9 T 216 11"
                 fill="none"
-                stroke={isDark ? "#F0ECE1" : "#111111"}
+                stroke={isDark ? "#F2EDE4" : "#111111"}
                 strokeWidth="2"
                 strokeLinecap="round"
             />
@@ -636,8 +652,8 @@ export const SketchArenaDoodles: React.FC<{ variant?: "arena" | "landing" }> = (
     variant = "arena",
 }) => {
     const { isDark } = useTheme();
-    const ink = isDark ? "#454252" : "#111111";
-    const shadowInk = isDark ? "#000000" : "#111111";
+    const ink = isDark ? "#E6DFD1" : "#111111";
+    const shadowInk = isDark ? "#C084FC" : "#111111";
 
     return (
         <div

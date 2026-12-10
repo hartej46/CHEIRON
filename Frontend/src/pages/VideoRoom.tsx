@@ -1165,7 +1165,7 @@ export function VideoRoom() {
         (gamePhase === "game_over" && matchWinner === "user");
 
     const activeRoundDisplay = Math.min(Math.max(round, 1), 5);
-    const neutralSurfaceFill = isDark ? "#25242E" : "#FFFFFF";
+    const neutralSurfaceFill = isDark ? "#161925" : "#FFFFFF";
 
     const localCardFill = isUserRoundWinner
         ? "#4ECDC4"

@@ -22,16 +22,76 @@
 }
 
 [data-theme="dark"] {
-    --color-ink: #f0ece1;
-    --color-muted: #a6a2b3;
-    --color-dim: #a6a2b3;
-    --color-surface: #25242e;
-    --color-surface-2: #2d2c38;
-    --color-surface-elevated: #2d2c38;
-    --color-line: #454252;
-    --color-line-hover: #565266;
-    --color-line-strong: #454252;
-    --color-background: #1c1b22;
+    /* Midnight Arcade Global Palette */
+    --color-ink: #f2ede4;
+    --color-muted: #9499ad;
+    --color-dim: #9499ad;
+    --color-surface: #161925;
+    --color-surface-2: #0b0d13;
+    --color-surface-elevated: #161925;
+    --color-surface-recessed: #0b0d13;
+    --color-line: #e6dfd1;
+    --color-line-hover: #f2ede4;
+    --color-line-strong: #e6dfd1;
+    --color-background: #0e1017;
+
+    --arcade-canvas: #0e1017;
+    --arcade-dots: rgba(230, 223, 209, 0.07);
+    --arcade-surface: #161925;
+    --arcade-recessed: #0b0d13;
+    --arcade-border: #e6dfd1;
+    --arcade-text: #f2ede4;
+    --arcade-text-muted: #9499ad;
+
+    /* Signature Arcade Accent Shadow Colors */
+    --arcade-shadow-teal: #2dd4bf;
+    --arcade-shadow-amber: #fbbf24;
+    --arcade-shadow-lavender: #c084fc;
+    --arcade-shadow-coral: #fb7185;
+
+    /* Hard Offset Shadow Tokens (4px buttons/badges, 6px main cards) */
+    --shadow-arcade-btn-teal: 4px 4px 0px 0px var(--arcade-shadow-teal);
+    --shadow-arcade-btn-amber: 4px 4px 0px 0px var(--arcade-shadow-amber);
+    --shadow-arcade-btn-lavender: 4px 4px 0px 0px var(--arcade-shadow-lavender);
+    --shadow-arcade-btn-coral: 4px 4px 0px 0px var(--arcade-shadow-coral);
+
+    --shadow-arcade-card-teal: 6px 6px 0px 0px var(--arcade-shadow-teal);
+    --shadow-arcade-card-amber: 6px 6px 0px 0px var(--arcade-shadow-amber);
+    --shadow-arcade-card-lavender: 6px 6px 0px 0px var(--arcade-shadow-lavender);
+    --shadow-arcade-card-coral: 6px 6px 0px 0px var(--arcade-shadow-coral);
+}
+
+/* Dark Mode Colored Hard-Offset Shadow Utilities */
+[data-theme="dark"] .arcade-shadow-teal {
+    box-shadow: var(--shadow-arcade-btn-teal);
+}
+
+[data-theme="dark"] .arcade-shadow-amber {
+    box-shadow: var(--shadow-arcade-btn-amber);
+}
+
+[data-theme="dark"] .arcade-shadow-lavender {
+    box-shadow: var(--shadow-arcade-btn-lavender);
+}
+
+[data-theme="dark"] .arcade-shadow-coral {
+    box-shadow: var(--shadow-arcade-btn-coral);
+}
+
+[data-theme="dark"] .arcade-card-shadow-teal {
+    box-shadow: var(--shadow-arcade-card-teal);
+}
+
+[data-theme="dark"] .arcade-card-shadow-amber {
+    box-shadow: var(--shadow-arcade-card-amber);
+}
+
+[data-theme="dark"] .arcade-card-shadow-lavender {
+    box-shadow: var(--shadow-arcade-card-lavender);
+}
+
+[data-theme="dark"] .arcade-card-shadow-coral {
+    box-shadow: var(--shadow-arcade-card-coral);
 }
 
 * {

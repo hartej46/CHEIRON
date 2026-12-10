@@ -91,8 +91,8 @@ export const SculptedHandSVG: React.FC<SculptedHandProps> = ({
     const isWin = role === "winner";
     const isLoss = role === "loser";
 
-    const outerInk = isDark ? "#454252" : "#111111";
-    const shadowInk = isDark ? "#000000" : "#111111";
+    const outerInk = isDark ? "#E6DFD1" : "#111111";
+    const shadowInk = isDark ? "#2DD4BF" : "#111111";
 
     const cuffFill = isWin ? "#FFE566" : isLoss ? "#E8635A" : "#C4B5FD";
 
@@ -312,7 +312,7 @@ export const SculptedHandSVG: React.FC<SculptedHandProps> = ({
                     <g>
                         <path
                             d="M 35 30 C 59 27, 86 28, 109 30 C 114 31, 114 55, 112 88 C 87 92, 58 92, 34 89 C 31 66, 32 45, 35 30 Z"
-                            fill={isShadowPass ? ink : isDark ? "#2D2C38" : "#FAFADF"}
+                            fill={isShadowPass ? ink : isDark ? "#0B0D13" : "#FAFADF"}
                             stroke={strokeInk}
                             strokeWidth={2.5}
                             strokeDasharray={isShadowPass ? undefined : "7 5"}
@@ -392,9 +392,9 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
 }) => {
     const { isDark } = useTheme();
     const isConnected = callState === "connected";
-    const neutralCardFill = isDark ? "#25242E" : "#FFFFFF";
-    const ink = isDark ? "#454252" : "#111111";
-    const shadowInk = isDark ? "#000000" : "#111111";
+    const neutralCardFill = isDark ? "#161925" : "#FFFFFF";
+    const ink = isDark ? "#E6DFD1" : "#111111";
+    const shadowInk = isDark ? "#2DD4BF" : "#111111";
 
     // Idle / Searching / Stopped state
     if (!isConnected) {
@@ -414,7 +414,7 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
                                 cx="36"
                                 cy="36"
                                 r="28"
-                                fill={isDark ? "#2D2C38" : "#FAFADF"}
+                                fill={isDark ? "#0B0D13" : "#FAFADF"}
                                 stroke={ink}
                                 strokeWidth="2.4"
                                 strokeDasharray="8 6"
@@ -446,7 +446,7 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
                             <path
                                 d="M32 6 C47 5, 58 17, 57 32 C56 48, 45 58, 31 57 C16 56, 6 46, 7 31 C8 16, 19 7, 32 6 Z"
                                 fill="#F9A8B8"
-                                stroke={isDark ? "#000000" : "#111111"}
+                                stroke={ink}
                                 strokeWidth="2.4"
                             />
                             <rect x="23" y="22" width="6" height="20" rx="2" fill="#111111" />
