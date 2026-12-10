@@ -38,12 +38,34 @@
 /* Dark Brut Theme Override */
 [data-theme="dark"] #root > main.cheiron-landing,
 [data-theme="dark"] .cheiron-landing {
-    --nb-canvas: #111111;
-    --nb-surface: #1c1c21;
-    --nb-surface-muted: #25252c;
-    --nb-ink: #ffffff;
-    --nb-ink-muted: rgba(255, 255, 255, 0.72);
-    --nb-line: #ffffff;
+    --nb-canvas: #1c1b22;
+    --nb-surface: #25242e;
+    --nb-surface-muted: #2d2c38;
+    --nb-ink: #f0ece1;
+    --nb-ink-muted: #a6a2b3;
+    --nb-line: #4e4b5c;
+}
+
+[data-theme="dark"] .landing-status-dot-btn {
+    box-shadow: 2px 2px 0px 0px #000000;
+}
+
+[data-theme="dark"] .hardware-preview-viewport {
+    box-shadow: 3px 3px 0px 0px #000000;
+    background: #1c1b22;
+}
+
+[data-theme="dark"] .sim-pod-viewport {
+    background: #1c1b22;
+}
+
+[data-theme="dark"] .sim-avatar-circle {
+    border-color: #111111;
+    box-shadow: 2px 2px 0px 0px #000000;
+}
+
+[data-theme="dark"] .sim-pod-label {
+    border-top-color: #454252;
 }
 
 /* Override App.css legacy dark backdrop & focus outline */
@@ -88,7 +110,7 @@
 }
 
 [data-theme="dark"] .landing-paper-dots {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1.15px, transparent 1.15px);
+    background-image: radial-gradient(rgba(255, 245, 220, 0.06) 1.15px, transparent 1.15px);
 }
 
 .landing-doodles-layer {
@@ -464,7 +486,7 @@
 }
 
 [data-theme="dark"] .landing-hardware-section {
-    border-top-color: rgba(255, 255, 255, 0.22);
+    border-top-color: #454252;
 }
 
 .hardware-box-header {

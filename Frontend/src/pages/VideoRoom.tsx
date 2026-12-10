@@ -1165,7 +1165,7 @@ export function VideoRoom() {
         (gamePhase === "game_over" && matchWinner === "user");
 
     const activeRoundDisplay = Math.min(Math.max(round, 1), 5);
-    const neutralSurfaceFill = isDark ? "#1C1C21" : "#FFFFFF";
+    const neutralSurfaceFill = isDark ? "#25242E" : "#FFFFFF";
 
     const localCardFill = isUserRoundWinner
         ? "#4ECDC4"
@@ -1188,6 +1188,7 @@ export function VideoRoom() {
                 <div className="arena-brand-wrap">
                     <SketchSurface
                         fill="#FFE566"
+                        onPastel={true}
                         shadow={3}
                         radius={14}
                         seed="arena-brand"
@@ -1216,6 +1217,7 @@ export function VideoRoom() {
                     <SketchSurface
                         as="span"
                         fill="#FFE566"
+                        onPastel={true}
                         shadow={2}
                         radius={999}
                         seed="scorecard-label"
@@ -1329,6 +1331,7 @@ export function VideoRoom() {
 
                     <SketchButton
                         fill="#C4B5FD"
+                        onPastel={true}
                         shadow={3}
                         radius={999}
                         seed="arena-profile-btn"
@@ -1398,6 +1401,7 @@ export function VideoRoom() {
                     <SketchSurface
                         as="article"
                         fill={localCardFill}
+                        onPastel={isUserRoundWinner || isUserRoundLoser}
                         shadow={6}
                         radius={20}
                         seed="local-video-card"
@@ -1499,6 +1503,7 @@ export function VideoRoom() {
                     <SketchSurface
                         as="article"
                         fill={remoteCardFill}
+                        onPastel={isOpponentRoundWinner || isOpponentRoundLoser}
                         shadow={6}
                         radius={20}
                         seed="remote-video-card"
@@ -1584,6 +1589,7 @@ export function VideoRoom() {
                                 {isRemoteAudioMuted && isConnected && (
                                     <SketchButton
                                         fill="#FFE566"
+                                        onPastel={true}
                                         shadow={3}
                                         radius={999}
                                         seed="unmute-remote"
@@ -1627,6 +1633,7 @@ export function VideoRoom() {
                     {callState === "stopped" ? (
                         <SketchButton
                             fill="#4ECDC4"
+                            onPastel={true}
                             shadow={4}
                             radius={12}
                             seed="dock-start"
@@ -1640,6 +1647,7 @@ export function VideoRoom() {
                     ) : (
                         <SketchButton
                             fill="#E8635A"
+                            onPastel={true}
                             shadow={4}
                             radius={12}
                             seed="dock-stop"
@@ -1655,6 +1663,7 @@ export function VideoRoom() {
 
                     <SketchButton
                         fill="#FFE566"
+                        onPastel={true}
                         shadow={4}
                         radius={12}
                         seed="dock-next"
@@ -1674,6 +1683,7 @@ export function VideoRoom() {
                     {/* Sound Effects (SFX) Volume & Mute Controls */}
                     <SketchSurface
                         fill="#C4B5FD"
+                        onPastel={true}
                         shadow={3}
                         radius={999}
                         seed="dock-sfx"
@@ -1708,6 +1718,7 @@ export function VideoRoom() {
 
                     <SketchButton
                         fill={isMicMuted ? "#F9A8B8" : neutralSurfaceFill}
+                        onPastel={isMicMuted}
                         shadow={4}
                         radius={12}
                         seed="dock-mic"
@@ -1729,6 +1740,7 @@ export function VideoRoom() {
 
                     <SketchButton
                         fill={isCameraOff ? "#F9A8B8" : neutralSurfaceFill}
+                        onPastel={isCameraOff}
                         shadow={4}
                         radius={12}
                         seed="dock-camera"

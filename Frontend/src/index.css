@@ -21,6 +21,19 @@
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+[data-theme="dark"] {
+    --color-ink: #f0ece1;
+    --color-muted: #a6a2b3;
+    --color-dim: #a6a2b3;
+    --color-surface: #25242e;
+    --color-surface-2: #2d2c38;
+    --color-surface-elevated: #2d2c38;
+    --color-line: #4e4b5c;
+    --color-line-hover: #5e5a6e;
+    --color-line-strong: #4e4b5c;
+    --color-background: #1c1b22;
+}
+
 * {
     box-sizing: border-box;
 }

@@ -246,10 +246,11 @@ export const SketchSurface: React.FC<SketchSurfaceProps> = ({
     const { isDark } = useTheme();
     const { ref, size } = useElementSize<HTMLElement>();
 
-    const resolvedFill = fill ?? (isDark ? "#1C1C21" : "#FFFFFF");
-    const themeInk = onPastel ? "#111111" : isDark ? "#FFFFFF" : "#111111";
-    const resolvedStroke = stroke ?? themeInk;
-    const resolvedShadow = shadowColor ?? themeInk;
+    const resolvedFill = fill ?? (isDark ? "#25242E" : "#FFFFFF");
+    const defaultStroke = onPastel ? "#111111" : isDark ? "#4E4B5C" : "#111111";
+    const defaultShadow = isDark ? "#000000" : "#111111";
+    const resolvedStroke = stroke ?? defaultStroke;
+    const resolvedShadow = shadowColor ?? defaultShadow;
 
     return (
         <Tag
@@ -348,9 +349,10 @@ export const SketchButton: React.FC<SketchButtonProps> = ({
     const { isDark } = useTheme();
     const { ref, size } = useElementSize<HTMLButtonElement>();
 
-    const themeInk = onPastel ? "#111111" : isDark ? "#FFFFFF" : "#111111";
-    const resolvedStroke = stroke ?? themeInk;
-    const resolvedShadow = shadowColor ?? themeInk;
+    const defaultStroke = onPastel ? "#111111" : isDark ? "#4E4B5C" : "#111111";
+    const defaultShadow = isDark ? "#000000" : "#111111";
+    const resolvedStroke = stroke ?? defaultStroke;
+    const resolvedShadow = shadowColor ?? defaultShadow;
 
     return (
         <button
@@ -455,7 +457,7 @@ export const SketchDivider: React.FC<SketchDividerProps> = ({
     className = "",
 }) => {
     const { isDark } = useTheme();
-    const resolvedColor = color ?? (isDark ? "#FFFFFF" : "#111111");
+    const resolvedColor = color ?? (isDark ? "#4E4B5C" : "#111111");
 
     if (orientation === "vertical") {
         const d =
@@ -518,8 +520,9 @@ interface SketchPipProps {
  */
 export const SketchRoundPip: React.FC<SketchPipProps> = ({ outcome, isCurrent, index }) => {
     const { isDark } = useTheme();
-    const ink = isDark ? "#FFFFFF" : "#111111";
-    const emptyFill = isDark ? "#25252C" : "#FFFFFF";
+    const ink = isDark ? "#4E4B5C" : "#111111";
+    const shadowInk = isDark ? "#000000" : "#111111";
+    const emptyFill = isDark ? "#2D2C38" : "#FFFFFF";
     const fill =
         outcome === "user"
             ? "#4ECDC4"
@@ -546,7 +549,7 @@ export const SketchRoundPip: React.FC<SketchPipProps> = ({ outcome, isCurrent, i
             <path
                 d="M5 4 C10 3, 15 3.5, 20 4.5 C21 10, 20.5 15, 19.5 20 C14 21, 9 20.5, 4.5 19.5 C3.5 14, 4 9, 5 4 Z"
                 transform="translate(1.8, 1.8)"
-                fill={ink}
+                fill={shadowInk}
             />
             {/* Hand-drawn square body */}
             <path
@@ -616,7 +619,7 @@ export const SketchSquiggleUnderline: React.FC<{ color?: string; className?: str
             <path
                 d="M4 11 Q 38 3, 74 10 T 146 9 T 216 11"
                 fill="none"
-                stroke={isDark ? "#FFFFFF" : "#111111"}
+                stroke={isDark ? "#F0ECE1" : "#111111"}
                 strokeWidth="2"
                 strokeLinecap="round"
             />
@@ -632,7 +635,8 @@ export const SketchArenaDoodles: React.FC<{ variant?: "arena" | "landing" }> = (
     variant = "arena",
 }) => {
     const { isDark } = useTheme();
-    const ink = isDark ? "#FFFFFF" : "#111111";
+    const ink = isDark ? "#4E4B5C" : "#111111";
+    const shadowInk = isDark ? "#000000" : "#111111";
 
     return (
         <div
@@ -644,7 +648,7 @@ export const SketchArenaDoodles: React.FC<{ variant?: "arena" | "landing" }> = (
                 <path
                     d="M20 3 C21.5 14 25 18 37 20 C26 21.5 21.5 25 20 37 C18.5 25 14 21.5 3 20 C14 18 18.5 14 20 3 Z"
                     transform="translate(2.2, 2.2)"
-                    fill={ink}
+                    fill={shadowInk}
                 />
                 <path
                     d="M20 3 C21.5 14 25 18 37 20 C26 21.5 21.5 25 20 37 C18.5 25 14 21.5 3 20 C14 18 18.5 14 20 3 Z"
@@ -661,7 +665,7 @@ export const SketchArenaDoodles: React.FC<{ variant?: "arena" | "landing" }> = (
                 <path
                     d="M41 6 C58 5, 73 19, 72 37 C71 57, 56 70, 38 69 C18 68, 6 54, 7 35 C8 16, 24 7, 41 6 Z"
                     transform="translate(3, 3)"
-                    fill={ink}
+                    fill={shadowInk}
                 />
                 <path
                     d="M41 6 C58 5, 73 19, 72 37 C71 57, 56 70, 38 69 C18 68, 6 54, 7 35 C8 16, 24 7, 41 6 Z"
@@ -706,7 +710,7 @@ export const SketchArenaDoodles: React.FC<{ variant?: "arena" | "landing" }> = (
                 <path
                     d="M18 11 C31 4, 51 11, 53 28 C55 44, 38 51, 21 48 C6 45, 4 21, 18 11 Z"
                     transform="translate(2.5, 2.5)"
-                    fill={ink}
+                    fill={shadowInk}
                 />
                 <path
                     d="M18 11 C31 4, 51 11, 53 28 C55 44, 38 51, 21 48 C6 45, 4 21, 18 11 Z"
@@ -721,7 +725,7 @@ export const SketchArenaDoodles: React.FC<{ variant?: "arena" | "landing" }> = (
                 <path
                     d="M18 3 C19.5 13 23 16 33 18 C23 19.5 19.5 23 18 33 C16.5 23 13 19.5 3 18 C13 16 16.5 13 18 3 Z"
                     transform="translate(2, 2)"
-                    fill={ink}
+                    fill={shadowInk}
                 />
                 <path
                     d="M18 3 C19.5 13 23 16 33 18 C23 19.5 19.5 23 18 33 C16.5 23 13 19.5 3 18 C13 16 16.5 13 18 3 Z"

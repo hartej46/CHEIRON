@@ -91,7 +91,8 @@ export const SculptedHandSVG: React.FC<SculptedHandProps> = ({
     const isWin = role === "winner";
     const isLoss = role === "loser";
 
-    const outerInk = isDark ? "#FFFFFF" : "#111111";
+    const outerInk = isDark ? "#4E4B5C" : "#111111";
+    const shadowInk = isDark ? "#000000" : "#111111";
 
     const cuffFill = isWin ? "#FFE566" : isLoss ? "#E8635A" : "#C4B5FD";
 
@@ -108,7 +109,7 @@ export const SculptedHandSVG: React.FC<SculptedHandProps> = ({
     const mirrorTransform = side === "right" ? "translate(140, 0) scale(-1, 1)" : undefined;
 
     const renderGeometry = (isShadowPass: boolean) => {
-        const ink = outerInk;
+        const ink = isShadowPass ? shadowInk : outerInk;
         const fillCuff = isShadowPass ? ink : cuffFill;
         const fillRock = isShadowPass ? ink : rockMain;
         const fillRockBevel = isShadowPass ? ink : rockBevel;
@@ -311,7 +312,7 @@ export const SculptedHandSVG: React.FC<SculptedHandProps> = ({
                     <g>
                         <path
                             d="M 35 30 C 59 27, 86 28, 109 30 C 114 31, 114 55, 112 88 C 87 92, 58 92, 34 89 C 31 66, 32 45, 35 30 Z"
-                            fill={isShadowPass ? ink : isDark ? "#25252C" : "#FAFADF"}
+                            fill={isShadowPass ? ink : isDark ? "#2D2C38" : "#FAFADF"}
                             stroke={strokeInk}
                             strokeWidth={2.5}
                             strokeDasharray={isShadowPass ? undefined : "7 5"}
@@ -391,8 +392,9 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
 }) => {
     const { isDark } = useTheme();
     const isConnected = callState === "connected";
-    const neutralCardFill = isDark ? "#1C1C21" : "#FFFFFF";
-    const ink = isDark ? "#FFFFFF" : "#111111";
+    const neutralCardFill = isDark ? "#25242E" : "#FFFFFF";
+    const ink = isDark ? "#4E4B5C" : "#111111";
+    const shadowInk = isDark ? "#000000" : "#111111";
 
     // Idle / Searching / Stopped state
     if (!isConnected) {
@@ -412,7 +414,7 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
                                 cx="36"
                                 cy="36"
                                 r="28"
-                                fill={isDark ? "#25252C" : "#FAFADF"}
+                                fill={isDark ? "#2D2C38" : "#FAFADF"}
                                 stroke={ink}
                                 strokeWidth="2.4"
                                 strokeDasharray="8 6"
@@ -439,7 +441,7 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
                             <path
                                 d="M32 6 C47 5, 58 17, 57 32 C56 48, 45 58, 31 57 C16 56, 6 46, 7 31 C8 16, 19 7, 32 6 Z"
                                 transform="translate(2.5, 2.5)"
-                                fill={ink}
+                                fill={shadowInk}
                             />
                             <path
                                 d="M32 6 C47 5, 58 17, 57 32 C56 48, 45 58, 31 57 C16 56, 6 46, 7 31 C8 16, 19 7, 32 6 Z"
@@ -540,6 +542,7 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
         return (
             <SketchSurface
                 fill="#FFE566"
+                onPastel={true}
                 shadow={5}
                 radius={20}
                 seed="duel-blackout"
@@ -561,6 +564,7 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
         return (
             <SketchSurface
                 fill="#C4B5FD"
+                onPastel={true}
                 shadow={5}
                 radius={20}
                 seed="duel-reveal"
@@ -611,6 +615,7 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
             >
                 <SketchSurface
                     fill={cardFill}
+                    onPastel={true}
                     shadow={6}
                     radius={20}
                     seed="duel-gameover"

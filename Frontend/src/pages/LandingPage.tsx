@@ -72,12 +72,12 @@ export function LandingPage({ onStart }: LandingPageProps) {
     const [simClashKey, setSimClashKey] = useState(1);
 
     // Theme-aware surface tokens for hand-drawn SketchSurface panels
-    const cardSurfaceFill = isDark ? "#1C1C21" : "#FFFFFF";
-    const subCardFill = isDark ? "#24242B" : "#FAFADF";
-    const inputSurfaceFill = isDark ? "#151519" : "#FFFFFF";
-    const simStageFill = isDark ? "#151519" : "#FAFADF";
-    const simLeftPodFill = isDark ? "#1F1D2A" : "#FFF8EE";
-    const simRightPodFill = isDark ? "#211B27" : "#F5F1FF";
+    const cardSurfaceFill = isDark ? "#25242E" : "#FFFFFF";
+    const subCardFill = isDark ? "#2D2C38" : "#FAFADF";
+    const inputSurfaceFill = isDark ? "#2D2C38" : "#FFFFFF";
+    const simStageFill = isDark ? "#2D2C38" : "#FAFADF";
+    const simLeftPodFill = isDark ? "#25242E" : "#FFF8EE";
+    const simRightPodFill = isDark ? "#25242E" : "#F5F1FF";
 
     // Poll backend health status
     useEffect(() => {
