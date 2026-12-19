@@ -1088,6 +1088,40 @@
     color: var(--nb-muted);
 }
 
+.duel-rematch-badge {
+    margin-top: 2px;
+    animation: nbBounceSoft 1.8s ease-in-out infinite;
+}
+
+.duel-gameover-actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 2px;
+}
+
+.duel-rematch-btn,
+.duel-leave-match-btn {
+    max-width: 100%;
+}
+
+.duel-rematch-btn.is-waiting {
+    opacity: 0.78;
+    animation: nbPulseSoft 1.6s ease-in-out infinite;
+}
+
+.duel-rematch-btn.is-incoming {
+    animation: nbBounceSoft 1.5s ease-in-out infinite;
+}
+
+.duel-secondary-cta-face {
+    padding: 7px 15px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
 /* ==========================================================================
    BOTTOM CONTROL DOCK (Left: Stop/Next | Center: Empty | Right: SFX/Mic/Cam)
    ========================================================================== */
@@ -1326,24 +1360,31 @@
 
 [data-theme="dark"] #root > main.arena-page,
 [data-theme="dark"] .arena-page {
-    --nb-bg: #111111;
-    --nb-surface: #1C1C21;
-    --nb-ink: #FFFFFF;
-    --nb-line: #FFFFFF;
-    --nb-muted: #B8B8C4;
+    --nb-bg: #0e1017;
+    --nb-surface: #161925;
+    --nb-surface-2: #0b0d13;
+    --nb-ink: #f2ede4;
+    --nb-line: #e6dfd1;
+    --nb-muted: #9499ad;
 }
 
 [data-theme="dark"] .arena-paper-dots {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.15px, transparent 1.15px);
+    background-image: radial-gradient(rgba(230, 223, 209, 0.07) 1.15px, transparent 1.15px);
 }
 
-/* Keep crisp dark #111111 ink inside bright pastel pills/cards regardless of theme */
+[data-theme="dark"] .arena-doodles-layer {
+    opacity: 0.9;
+    filter: none;
+}
+
+/* Keep crisp dark #0e1017 ink inside bright pastel pills/buttons regardless of theme */
 [data-theme="dark"] .arena-brand-name,
 [data-theme="dark"] .arena-brand-status,
 [data-theme="dark"] .scorecard-label-inner,
 [data-theme="dark"] .arena-profile-face,
 [data-theme="dark"] .dock-btn-start .dock-btn-face,
 [data-theme="dark"] .dock-btn-next .dock-btn-face,
+[data-theme="dark"] .dock-btn-stop .dock-btn-face-darktext,
 [data-theme="dark"] .dock-sfx-btn,
 [data-theme="dark"] .dock-sfx-val,
 [data-theme="dark"] .dock-toggle-pill.is-off .dock-toggle-face,
@@ -1353,128 +1394,167 @@
 [data-theme="dark"] .duel-gameover .duel-verdict-title,
 [data-theme="dark"] .duel-gameover .duel-subcopy,
 [data-theme="dark"] .duel-gameover .duel-final-score,
+[data-theme="dark"] .duel-gameover .duel-primary-cta-face,
+[data-theme="dark"] .duel-gameover .duel-secondary-cta-face,
+[data-theme="dark"] .nb-theme-toggle-face.is-dark,
 [data-theme="dark"] .arena-unmute-face {
-    color: #111111;
+    color: #0e1017;
 }
 
-[data-theme="dark"] .arena-brand-dot {
-    border-color: #111111;
+[data-theme="dark"] .arena-brand-dot,
+[data-theme="dark"] .arena-profile-avatar,
+[data-theme="dark"] .arena-blackout-icon {
+    border-color: #0e1017;
 }
 
 [data-theme="dark"] .scorecard-side {
-    border-color: #FFFFFF;
+    border-color: #e6dfd1;
 }
 
-[data-theme="dark"] .scorecard-side.side-you {
-    background: #2C1E23;
-}
-
+[data-theme="dark"] .scorecard-side.side-you,
 [data-theme="dark"] .scorecard-side.side-opponent {
-    background: #231E33;
+    background: #0b0d13;
 }
 
 [data-theme="dark"] .scorecard-side.is-winner {
     background: var(--nb-teal);
+    border-color: #e6dfd1;
 }
 
 [data-theme="dark"] .scorecard-side.is-loser {
     background: var(--nb-pink);
+    border-color: #e6dfd1;
+}
+
+[data-theme="dark"] .scorecard-outcome-tag.win,
+[data-theme="dark"] .scorecard-outcome-tag.loss {
+    border-color: #0e1017;
+    color: #0e1017;
 }
 
 [data-theme="dark"] .scorecard-side.is-winner .scorecard-player-name,
 [data-theme="dark"] .scorecard-side.is-winner .scorecard-num,
 [data-theme="dark"] .scorecard-side.is-loser .scorecard-player-name,
 [data-theme="dark"] .scorecard-side.is-loser .scorecard-num {
-    color: #111111;
+    color: #0e1017;
+}
+
+[data-theme="dark"] .arena-video-viewport {
+    background: #0b0d13;
+    border-color: #e6dfd1;
 }
 
 [data-theme="dark"] .scorecard-round-text,
-[data-theme="dark"] .arena-video-viewport,
 [data-theme="dark"] .placeholder-icon-circle,
 [data-theme="dark"] .arena-remote-empty-icon,
 [data-theme="dark"] .arena-name-pill,
 [data-theme="dark"] .arena-name-tag-role,
 [data-theme="dark"] .clash-move-pair {
-    border-color: #FFFFFF;
-    color: #FFFFFF;
+    border-color: #e6dfd1;
+    color: #f2ede4;
 }
 
 [data-theme="dark"] .scorecard-round-text,
 [data-theme="dark"] .placeholder-icon-circle,
 [data-theme="dark"] .arena-remote-empty-icon,
 [data-theme="dark"] .arena-name-pill {
-    box-shadow: 2px 2px 0px 0px #FFFFFF;
+    box-shadow: 3px 3px 0px 0px var(--arcade-shadow-teal);
 }
 
-[data-theme="dark"] .arena-camera-off-placeholder {
-    background: #272318;
-    color: #FFFFFF;
-}
-
+[data-theme="dark"] .arena-camera-off-placeholder,
 [data-theme="dark"] .arena-remote-empty {
-    background: #221E2E;
-    color: #FFFFFF;
+    background: #0b0d13;
+    color: #f2ede4;
+}
+
+[data-theme="dark"] .placeholder-icon-circle,
+[data-theme="dark"] .arena-remote-empty-icon {
+    background: #161925;
+}
+
+[data-theme="dark"] .arena-blackout-curtain {
+    background-color: #0b0d13;
+}
+
+[data-theme="dark"] .arena-blackout-card {
+    border-color: #0e1017;
+    box-shadow: 4px 4px 0px 0px var(--arcade-shadow-amber);
 }
 
 [data-theme="dark"] .duel-phase-chip {
-    border-color: #111111;
-    box-shadow: 2px 2px 0px 0px #111111;
-    color: #111111;
+    border-color: #0e1017;
+    box-shadow: 3px 3px 0px 0px #0e1017;
+    color: #0e1017;
 }
 
 [data-theme="dark"] .duel-phase-chip.chip-coral {
-    color: #FFFFFF;
+    color: #0e1017;
 }
 
 [data-theme="dark"] .duel-phase-chip.chip-white,
 [data-theme="dark"] .duel-final-score {
-    background: #FFFFFF;
-    color: #111111;
-    border-color: #111111;
-    box-shadow: 2px 2px 0px 0px #111111;
+    background: #f2ede4;
+    color: #0e1017;
+    border-color: #0e1017;
+    box-shadow: 3px 3px 0px 0px #0e1017;
 }
 
 [data-theme="dark"] .duel-blackout .duel-scan-orb,
 [data-theme="dark"] .duel-reveal .duel-eval-spinner,
 [data-theme="dark"] .duel-gameover .duel-trophy-badge {
-    background: #FFFFFF;
-    border-color: #111111;
-    box-shadow: 3px 3px 0px 0px #111111;
+    background: #f2ede4;
+    border-color: #0e1017;
+    box-shadow: 3px 3px 0px 0px #0e1017;
 }
 
 [data-theme="dark"] .duel-verdict-pill {
-    border-color: #FFFFFF;
-    box-shadow: 2px 2px 0px 0px #FFFFFF;
-}
-
-[data-theme="dark"] .duel-verdict-pill.outcome-user,
-[data-theme="dark"] .duel-verdict-pill.outcome-draw {
-    color: #111111;
+    border-color: #0e1017;
+    box-shadow: 3px 3px 0px 0px var(--arcade-shadow-teal);
+    color: #0e1017;
 }
 
 [data-theme="dark"] .move-label.role-winner {
-    color: #FFFFFF;
+    color: #f2ede4;
 }
 
 [data-theme="dark"] .arena-card-outcome-pill,
 [data-theme="dark"] .arena-live-pill,
-[data-theme="dark"] .arena-scan-badge {
-    border-color: #111111;
-    box-shadow: 2px 2px 0px 0px #FFFFFF;
+[data-theme="dark"] .arena-scan-badge,
+[data-theme="dark"] .arena-capture-toast,
+[data-theme="dark"] .arena-media-error {
+    border-color: #0e1017;
+    box-shadow: 3px 3px 0px 0px var(--arcade-shadow-amber);
 }
 
 [data-theme="dark"] .arena-card-outcome-pill.win,
+[data-theme="dark"] .arena-card-outcome-pill.loss,
 [data-theme="dark"] .arena-live-pill,
 [data-theme="dark"] .arena-scan-badge {
-    color: #111111;
+    color: #0e1017;
+}
+
+[data-theme="dark"] .dock-sfx-slider,
+[data-theme="dark"] .dock-sfx-slider::-webkit-slider-thumb,
+[data-theme="dark"] .dock-sfx-slider::-moz-range-thumb {
+    border-color: #0e1017;
+}
+
+[data-theme="dark"] .dock-sfx-slider::-webkit-slider-thumb,
+[data-theme="dark"] .dock-sfx-slider::-moz-range-thumb {
+    box-shadow: 2px 2px 0px 0px var(--arcade-shadow-coral);
 }
 
 [data-theme="dark"] .dock-toggle-pill:not(.is-off) .dock-switch-track {
-    border-color: #FFFFFF;
+    border-color: #e6dfd1;
+}
+
+[data-theme="dark"] .dock-toggle-pill.is-off .dock-switch-track,
+[data-theme="dark"] .dock-switch-thumb {
+    border-color: #0e1017;
 }
 
 [data-theme="dark"] .dock-sfx-btn.is-muted {
-    color: #333333;
+    color: #454252;
 }
 
 /* ==========================================================================
@@ -1487,6 +1567,17 @@
     }
     50% {
         transform: scale(0.8);
+    }
+}
+
+@keyframes nbPulseSoft {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.84;
+    }
+    50% {
+        transform: scale(0.98);
+        opacity: 0.68;
     }
 }
 

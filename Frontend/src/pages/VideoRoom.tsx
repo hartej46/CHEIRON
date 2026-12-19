@@ -23,7 +23,7 @@ import { useTheme } from "../context/theme";
 import { initPlayer, getSessionDetails, getIceServers } from "../service/service";
 import { config } from "../config/Config";
 import { ProfileModal } from "../components/ProfileModal";
-import { DuelClashStage } from "../components/DuelClashStage";
+import { DuelClashStage, type RematchStatus } from "../components/DuelClashStage";
 import {
     SketchArenaDoodles,
     SketchButton,
@@ -101,6 +101,7 @@ export function VideoRoom() {
     const [round, setRound] = useState(0);
     const [scores, setScores] = useState({ user: 0, opponent: 0 });
     const [matchWinner, setMatchWinner] = useState<"user" | "opponent" | "draw" | null>(null);
+    const [rematchStatus, setRematchStatus] = useState<RematchStatus>("idle");
     const [roundHistory, setRoundHistory] = useState<Array<"user" | "opponent" | "draw">>([]);
     const [lastRoundResult, setLastRoundResult] = useState<{
         winner: "user" | "opponent" | "draw";
@@ -533,6 +534,7 @@ export function VideoRoom() {
         setRound(0);
         setScores({ user: 0, opponent: 0 });
         setMatchWinner(null);
+        setRematchStatus("idle");
         setRoundHistory([]);
         setLastRoundResult(null);
     }, []);
@@ -772,6 +774,7 @@ export function VideoRoom() {
                     roomIdRef.current = roomId;
                     isInitiatorRef.current = initiator;
                     iceRestartAttemptsRef.current = 0;
+                    setRematchStatus("idle");
                     setOpponentNickname(matchedOpponentNickname || "Stranger");
                     setConnectionStatus("Connecting to opponent...");
 
@@ -877,6 +880,7 @@ export function VideoRoom() {
                 setRound(0);
                 setScores({ user: 0, opponent: 0 });
                 setMatchWinner(null);
+                setRematchStatus("idle");
                 setRoundHistory([]);
                 setLastRoundResult(null);
                 setCaptureError(null);
@@ -1031,6 +1035,44 @@ export function VideoRoom() {
                 setMatchWinner(normalizedWinner);
                 setConnectionStatus("Match Finished!");
             });
+
+            socket.on("rematch-requested", () => {
+                setRematchStatus("incoming");
+                setConnectionStatus("Opponent wants a rematch!");
+            });
+
+            socket.on("rematch-start", () => {
+                if (evaluationTimeoutRef.current !== null) {
+                    clearTimeout(evaluationTimeoutRef.current);
+                    evaluationTimeoutRef.current = null;
+                }
+                if (captureIntervalRef.current !== null) {
+                    clearInterval(captureIntervalRef.current);
+                    captureIntervalRef.current = null;
+                }
+                if (captureTimeoutRef.current !== null) {
+                    clearTimeout(captureTimeoutRef.current);
+                    captureTimeoutRef.current = null;
+                }
+                latestCoordinatesRef.current = null;
+                captureSamplesRef.current = [];
+                roundRef.current = 0;
+                setScores({ user: 0, opponent: 0 });
+                setRound(0);
+                setTimer(0);
+                setRoundHistory([]);
+                setLastRoundResult(null);
+                setMatchWinner(null);
+                setCaptureError(null);
+                setRematchStatus("idle");
+                setGamePhase("waiting");
+                setConnectionStatus("Rematch accepted! Starting soon...");
+            });
+
+            socket.on("rematch-declined", () => {
+                setRematchStatus("declined");
+                setConnectionStatus("Opponent declined the rematch.");
+            });
         };
 
         void startSessionAndSockets();
@@ -1043,9 +1085,21 @@ export function VideoRoom() {
         };
     }, [initLocalMedia, setUserData, setupPeerConnection, teardownPeerConnection]);
 
+    // Action: Request or accept mutual rematch without tearing down WebRTC video
+    const handleRequestRematch = useCallback(() => {
+        if (!socketRef.current || !roomIdRef.current || rematchStatus === "waiting") {
+            return;
+        }
+        setRematchStatus("waiting");
+        socketRef.current.emit("rematch-request", { roomId: roomIdRef.current });
+    }, [rematchStatus]);
+
     // Action: Next Partner
     // Cuts the current call, immediately returns back to original proportions, and searches for a new partner
     const handleNext = () => {
+        if (rematchStatus === "incoming" && socketRef.current && roomIdRef.current) {
+            socketRef.current.emit("rematch-decline", { roomId: roomIdRef.current });
+        }
         teardownPeerConnection();
         roomIdRef.current = null;
         setCallState("searching");
@@ -1060,6 +1114,9 @@ export function VideoRoom() {
 
     // Action: Stop Calling / Matching
     const handleStop = () => {
+        if (rematchStatus === "incoming" && socketRef.current && roomIdRef.current) {
+            socketRef.current.emit("rematch-decline", { roomId: roomIdRef.current });
+        }
         teardownPeerConnection();
         roomIdRef.current = null;
         setCallState("stopped");
@@ -1083,6 +1140,9 @@ export function VideoRoom() {
 
     // Action: Leave Room completely
     const handleLeaveRoom = () => {
+        if (rematchStatus === "incoming" && socketRef.current && roomIdRef.current) {
+            socketRef.current.emit("rematch-decline", { roomId: roomIdRef.current });
+        }
         teardownPeerConnection();
         if (socketRef.current) {
             socketRef.current.disconnect();
@@ -1107,7 +1167,7 @@ export function VideoRoom() {
         (gamePhase === "game_over" && matchWinner === "user");
 
     const activeRoundDisplay = Math.min(Math.max(round, 1), 5);
-    const neutralSurfaceFill = isDark ? "#1C1C21" : "#FFFFFF";
+    const neutralSurfaceFill = isDark ? "#161925" : "#FFFFFF";
 
     const localCardFill = isUserRoundWinner
         ? "#4ECDC4"
@@ -1130,6 +1190,7 @@ export function VideoRoom() {
                 <div className="arena-brand-wrap">
                     <SketchSurface
                         fill="#FFE566"
+                        onPastel={true}
                         shadow={3}
                         radius={14}
                         seed="arena-brand"
@@ -1146,7 +1207,7 @@ export function VideoRoom() {
                             }`}
                         />
                         <span className="arena-brand-name">cheiron</span>
-                        <SketchDivider orientation="vertical" length={16} color="#111111" variant="wobble" />
+                        <SketchDivider orientation="vertical" length={16} color={isDark ? "#000000" : "#111111"} variant="wobble" />
                         <span className="arena-brand-status">
                             {isConnected ? formatDuration(callDuration) : callState === "searching" ? "searching" : "idle"}
                         </span>
@@ -1158,6 +1219,7 @@ export function VideoRoom() {
                     <SketchSurface
                         as="span"
                         fill="#FFE566"
+                        onPastel={true}
                         shadow={2}
                         radius={999}
                         seed="scorecard-label"
@@ -1170,6 +1232,7 @@ export function VideoRoom() {
                     <SketchSurface
                         fill={neutralSurfaceFill}
                         shadow={5}
+                        shadowColor={isDark ? "#FBBF24" : undefined}
                         radius={16}
                         seed="scorecard-body"
                         className="scorecard-body"
@@ -1271,6 +1334,7 @@ export function VideoRoom() {
 
                     <SketchButton
                         fill="#C4B5FD"
+                        onPastel={true}
                         shadow={3}
                         radius={999}
                         seed="arena-profile-btn"
@@ -1340,7 +1404,10 @@ export function VideoRoom() {
                     <SketchSurface
                         as="article"
                         fill={localCardFill}
+                        onPastel={isUserRoundWinner || isUserRoundLoser}
+                        stroke={isDark ? "#E6DFD1" : undefined}
                         shadow={6}
+                        shadowColor={isDark ? "#2DD4BF" : undefined}
                         radius={20}
                         seed="local-video-card"
                         className={`arena-video-card card-local ${
@@ -1428,9 +1495,11 @@ export function VideoRoom() {
                             scores={scores}
                             lastRoundResult={lastRoundResult}
                             matchWinner={matchWinner}
+                            rematchStatus={rematchStatus}
                             connectionStatus={connectionStatus}
                             opponentNickname={opponentNickname}
                             onStartSearching={handleStartSearching}
+                            onRequestRematch={handleRequestRematch}
                             onNextOpponent={handleNext}
                         />
                     </section>
@@ -1439,7 +1508,10 @@ export function VideoRoom() {
                     <SketchSurface
                         as="article"
                         fill={remoteCardFill}
+                        onPastel={isOpponentRoundWinner || isOpponentRoundLoser}
+                        stroke={isDark ? "#E6DFD1" : undefined}
                         shadow={6}
+                        shadowColor={isDark ? "#FB7185" : undefined}
                         radius={20}
                         seed="remote-video-card"
                         className={`arena-video-card card-remote ${
@@ -1524,6 +1596,7 @@ export function VideoRoom() {
                                 {isRemoteAudioMuted && isConnected && (
                                     <SketchButton
                                         fill="#FFE566"
+                                        onPastel={true}
                                         shadow={3}
                                         radius={999}
                                         seed="unmute-remote"
@@ -1567,20 +1640,24 @@ export function VideoRoom() {
                     {callState === "stopped" ? (
                         <SketchButton
                             fill="#4ECDC4"
-                            shadow={4}
+                            onPastel={true}
+                            shadow={isDark ? 3 : 4}
+                            shadowColor={isDark ? "#2DD4BF" : undefined}
                             radius={12}
                             seed="dock-start"
                             onClick={handleStartSearching}
                             className="dock-btn dock-btn-start"
                             faceClassName="dock-btn-face"
                         >
-                            <Play size={15} fill="#111111" strokeWidth={2.2} />
+                            <Play size={15} fill={isDark ? "#0E1017" : "#111111"} strokeWidth={2.2} />
                             <span>find partner</span>
                         </SketchButton>
                     ) : (
                         <SketchButton
                             fill="#E8635A"
-                            shadow={4}
+                            onPastel={true}
+                            shadow={isDark ? 3 : 4}
+                            shadowColor={isDark ? "#FB7185" : undefined}
                             radius={12}
                             seed="dock-stop"
                             onClick={handleStop}
@@ -1588,14 +1665,20 @@ export function VideoRoom() {
                             faceClassName="dock-btn-face dock-btn-face-darktext"
                             title={isConnected ? "End Call / Stop" : "Stop Searching"}
                         >
-                            <Square size={14} fill="#FFFFFF" stroke="#FFFFFF" />
+                            <Square
+                                size={14}
+                                fill={isDark ? "#0E1017" : "#FFFFFF"}
+                                stroke={isDark ? "#0E1017" : "#FFFFFF"}
+                            />
                             <span>stop</span>
                         </SketchButton>
                     )}
 
                     <SketchButton
                         fill="#FFE566"
-                        shadow={4}
+                        onPastel={true}
+                        shadow={isDark ? 3 : 4}
+                        shadowColor={isDark ? "#FBBF24" : undefined}
                         radius={12}
                         seed="dock-next"
                         onClick={handleNext}
@@ -1603,7 +1686,7 @@ export function VideoRoom() {
                         faceClassName="dock-btn-face"
                         title="Skip to Next Partner"
                     >
-                        <SkipForward size={15} fill="#111111" strokeWidth={2.2} />
+                        <SkipForward size={15} fill={isDark ? "#0E1017" : "#111111"} strokeWidth={2.2} />
                         <span>next</span>
                     </SketchButton>
                 </div>
@@ -1614,7 +1697,9 @@ export function VideoRoom() {
                     {/* Sound Effects (SFX) Volume & Mute Controls */}
                     <SketchSurface
                         fill="#C4B5FD"
+                        onPastel={true}
                         shadow={3}
+                        shadowColor={isDark ? "#C084FC" : undefined}
                         radius={999}
                         seed="dock-sfx"
                         className="dock-sfx-group"
@@ -1648,7 +1733,9 @@ export function VideoRoom() {
 
                     <SketchButton
                         fill={isMicMuted ? "#F9A8B8" : neutralSurfaceFill}
-                        shadow={4}
+                        onPastel={isMicMuted}
+                        shadow={isDark ? 3 : 4}
+                        shadowColor={isDark ? (isMicMuted ? "#FB7185" : "#E6DFD1") : undefined}
                         radius={12}
                         seed="dock-mic"
                         onClick={toggleMic}
@@ -1669,7 +1756,9 @@ export function VideoRoom() {
 
                     <SketchButton
                         fill={isCameraOff ? "#F9A8B8" : neutralSurfaceFill}
-                        shadow={4}
+                        onPastel={isCameraOff}
+                        shadow={isDark ? 3 : 4}
+                        shadowColor={isDark ? (isCameraOff ? "#FB7185" : "#E6DFD1") : undefined}
                         radius={12}
                         seed="dock-camera"
                         onClick={toggleCamera}

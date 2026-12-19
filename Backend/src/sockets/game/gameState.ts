@@ -15,6 +15,7 @@ export interface RoomState {
     player_2: PlayerState;
     round: number;
     status: "waiting" | "countdown" | "in_progress" | "evaluation" | "round_break" | "finished";
+    rematchRequests: Set<string>;
     roundTimeout?: NodeJS.Timeout;
     warmupTimeout?: NodeJS.Timeout;
     blindTimeout?: NodeJS.Timeout;
@@ -22,12 +23,33 @@ export interface RoomState {
 }
 
 export const MAX_ROUNDS = 5;
+export const WARMUP_DURATION_SECONDS = 10;
 export const ROUND_DURATION_MS = 5000;
 export const BLIND_PHASE_MS = 5000;
 export const BREAK_BUFFER_MS = 6500; // 6.5-second buffer (1s reveal + 5s celebration + 0.5s network)
 
 export const activeRooms = new Map<string, RoomState>();
 export const socketToRoom = new Map<string, string>(); // We use this accidental close ups
+
+/** Clears all active phase/round timers on a room. */
+export function clearRoomTimeouts(room: RoomState) {
+    if (room.roundTimeout) {
+        clearTimeout(room.roundTimeout);
+        room.roundTimeout = undefined;
+    }
+    if (room.warmupTimeout) {
+        clearTimeout(room.warmupTimeout);
+        room.warmupTimeout = undefined;
+    }
+    if (room.blindTimeout) {
+        clearTimeout(room.blindTimeout);
+        room.blindTimeout = undefined;
+    }
+    if (room.breakTimeout) {
+        clearTimeout(room.breakTimeout);
+        room.breakTimeout = undefined;
+    }
+}
 
 export function createGameRoom(
     roomId: string,
@@ -48,6 +70,7 @@ export function createGameRoom(
         },
         round: 0,
         status: "waiting",
+        rematchRequests: new Set<string>(),
     };
 
     activeRooms.set(roomId, room);
@@ -55,25 +78,45 @@ export function createGameRoom(
     socketToRoom.set(player_2_id, roomId);
 }
 
+/** Resets server-side match state so the same room can play a fresh rematch. */
+export function resetRoomForRematch(room: RoomState) {
+    clearRoomTimeouts(room);
+    room.rematchRequests.clear();
+    room.player_1.score = 0;
+    room.player_1.coordinates = null;
+    room.player_1.isReady = false;
+    room.player_2.score = 0;
+    room.player_2.coordinates = null;
+    room.player_2.isReady = false;
+    room.round = 0;
+    room.status = "waiting";
+}
+
+/** Starts the pre-match warmup countdown and transitions into Round 1. */
+export function startRoomWarmup(roomId: string, io_server: Server) {
+    const room = activeRooms.get(roomId);
+    if (!room) return;
+
+    clearRoomTimeouts(room);
+    room.status = "countdown";
+
+    io_server.to(roomId).emit("warmup_start", {
+        durationSeconds: WARMUP_DURATION_SECONDS,
+        message: `Connected! Game starts in ${WARMUP_DURATION_SECONDS}s... Say hello and get ready!`,
+    });
+
+    room.warmupTimeout = setTimeout(() => {
+        const currentRoom = activeRooms.get(roomId);
+        if (currentRoom && currentRoom.status === "countdown") {
+            startNextRound(roomId, io_server);
+        }
+    }, WARMUP_DURATION_SECONDS * 1000);
+}
+
 export function finishMatch(room: RoomState, io_server: Server) {
     room.status = "finished";
-
-    if (room.roundTimeout) {
-        clearTimeout(room.roundTimeout);
-        room.roundTimeout = undefined;
-    }
-    if (room.warmupTimeout) {
-        clearTimeout(room.warmupTimeout);
-        room.warmupTimeout = undefined;
-    }
-    if (room.blindTimeout) {
-        clearTimeout(room.blindTimeout);
-        room.blindTimeout = undefined;
-    }
-    if (room.breakTimeout) {
-        clearTimeout(room.breakTimeout);
-        room.breakTimeout = undefined;
-    }
+    room.rematchRequests.clear();
+    clearRoomTimeouts(room);
 
     let match_winner = "draw";
     if (room.player_1.score > room.player_2.score) {
@@ -90,11 +133,6 @@ export function finishMatch(room: RoomState, io_server: Server) {
         p2_id: room.player_2.id,
         totalRounds: room.round,
     });
-
-    // Clean up the room after the match is finished
-    activeRooms.delete(room.roomId);
-    socketToRoom.delete(room.player_1.id);
-    socketToRoom.delete(room.player_2.id);
 }
 
 export function startNextRound(roomId: string, io_server: Server) {

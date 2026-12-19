@@ -1,10 +1,11 @@
 import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Lock, Play, RefreshCw, ShieldAlert, Trophy } from "lucide-react";
+import { Check, Lock, LogOut, Play, RefreshCw, ShieldAlert, Trophy } from "lucide-react";
 import { useTheme } from "../context/theme";
 import { SketchButton, SketchDivider, SketchSurface } from "./SketchPrimitives";
 
 export type NormalizedMove = "rock" | "paper" | "scissors" | "none";
+export type RematchStatus = "idle" | "waiting" | "incoming" | "declined";
 
 export interface RoundResultData {
     winner: "user" | "opponent" | "draw";
@@ -29,9 +30,11 @@ interface DuelClashStageProps {
     scores: { user: number; opponent: number };
     lastRoundResult: RoundResultData | null;
     matchWinner: "user" | "opponent" | "draw" | null;
+    rematchStatus: RematchStatus;
     connectionStatus: string;
     opponentNickname: string | null;
     onStartSearching: () => void;
+    onRequestRematch: () => void;
     onNextOpponent: () => void;
 }
 
@@ -88,7 +91,8 @@ export const SculptedHandSVG: React.FC<SculptedHandProps> = ({
     const isWin = role === "winner";
     const isLoss = role === "loser";
 
-    const outerInk = isDark ? "#FFFFFF" : "#111111";
+    const outerInk = isDark ? "#E6DFD1" : "#111111";
+    const shadowInk = isDark ? "#2DD4BF" : "#111111";
 
     const cuffFill = isWin ? "#FFE566" : isLoss ? "#E8635A" : "#C4B5FD";
 
@@ -105,7 +109,7 @@ export const SculptedHandSVG: React.FC<SculptedHandProps> = ({
     const mirrorTransform = side === "right" ? "translate(140, 0) scale(-1, 1)" : undefined;
 
     const renderGeometry = (isShadowPass: boolean) => {
-        const ink = outerInk;
+        const ink = isShadowPass ? shadowInk : outerInk;
         const fillCuff = isShadowPass ? ink : cuffFill;
         const fillRock = isShadowPass ? ink : rockMain;
         const fillRockBevel = isShadowPass ? ink : rockBevel;
@@ -308,7 +312,7 @@ export const SculptedHandSVG: React.FC<SculptedHandProps> = ({
                     <g>
                         <path
                             d="M 35 30 C 59 27, 86 28, 109 30 C 114 31, 114 55, 112 88 C 87 92, 58 92, 34 89 C 31 66, 32 45, 35 30 Z"
-                            fill={isShadowPass ? ink : isDark ? "#25252C" : "#FAFADF"}
+                            fill={isShadowPass ? ink : isDark ? "#0B0D13" : "#FAFADF"}
                             stroke={strokeInk}
                             strokeWidth={2.5}
                             strokeDasharray={isShadowPass ? undefined : "7 5"}
@@ -379,15 +383,18 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
     scores,
     lastRoundResult,
     matchWinner,
+    rematchStatus,
     connectionStatus,
     opponentNickname,
     onStartSearching,
+    onRequestRematch,
     onNextOpponent,
 }) => {
     const { isDark } = useTheme();
     const isConnected = callState === "connected";
-    const neutralCardFill = isDark ? "#1C1C21" : "#FFFFFF";
-    const ink = isDark ? "#FFFFFF" : "#111111";
+    const neutralCardFill = isDark ? "#161925" : "#FFFFFF";
+    const ink = isDark ? "#E6DFD1" : "#111111";
+    const shadowInk = isDark ? "#2DD4BF" : "#111111";
 
     // Idle / Searching / Stopped state
     if (!isConnected) {
@@ -395,6 +402,7 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
             <SketchSurface
                 fill={neutralCardFill}
                 shadow={5}
+                shadowColor={isDark ? "#C084FC" : undefined}
                 radius={20}
                 seed="duel-idle"
                 className="duel-sketch-card"
@@ -407,7 +415,7 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
                                 cx="36"
                                 cy="36"
                                 r="28"
-                                fill={isDark ? "#25252C" : "#FAFADF"}
+                                fill={isDark ? "#0B0D13" : "#FAFADF"}
                                 stroke={ink}
                                 strokeWidth="2.4"
                                 strokeDasharray="8 6"
@@ -434,7 +442,7 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
                             <path
                                 d="M32 6 C47 5, 58 17, 57 32 C56 48, 45 58, 31 57 C16 56, 6 46, 7 31 C8 16, 19 7, 32 6 Z"
                                 transform="translate(2.5, 2.5)"
-                                fill={ink}
+                                fill={shadowInk}
                             />
                             <path
                                 d="M32 6 C47 5, 58 17, 57 32 C56 48, 45 58, 31 57 C16 56, 6 46, 7 31 C8 16, 19 7, 32 6 Z"
@@ -461,13 +469,15 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
                 {callState === "stopped" && (
                     <SketchButton
                         fill="#4ECDC4"
-                        shadow={4}
+                        onPastel={true}
+                        shadow={isDark ? 3 : 4}
+                        shadowColor={isDark ? "#2DD4BF" : undefined}
                         radius={12}
                         seed="duel-start-btn"
                         onClick={onStartSearching}
                         faceClassName="duel-primary-cta-face"
                     >
-                        <Play size={14} fill="#111111" />
+                        <Play size={14} fill={isDark ? "#0E1017" : "#111111"} />
                         <span>find partner</span>
                     </SketchButton>
                 )}
@@ -481,6 +491,7 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
             <SketchSurface
                 fill={neutralCardFill}
                 shadow={5}
+                shadowColor={isDark ? "#C084FC" : undefined}
                 radius={20}
                 seed="duel-warmup"
                 className="duel-sketch-card"
@@ -508,6 +519,7 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
             <SketchSurface
                 fill={neutralCardFill}
                 shadow={5}
+                shadowColor={isDark ? "#C084FC" : undefined}
                 radius={20}
                 seed="duel-countdown"
                 className="duel-sketch-card"
@@ -535,6 +547,7 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
         return (
             <SketchSurface
                 fill="#FFE566"
+                onPastel={true}
                 shadow={5}
                 radius={20}
                 seed="duel-blackout"
@@ -556,6 +569,7 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
         return (
             <SketchSurface
                 fill="#C4B5FD"
+                onPastel={true}
                 shadow={5}
                 radius={20}
                 seed="duel-reveal"
@@ -606,7 +620,18 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
             >
                 <SketchSurface
                     fill={cardFill}
-                    shadow={6}
+                    onPastel={true}
+                    stroke={isDark ? "#E6DFD1" : undefined}
+                    shadow={isDark ? 5 : 6}
+                    shadowColor={
+                        isDark
+                            ? matchWinner === "user"
+                                ? "#2DD4BF"
+                                : matchWinner === "opponent"
+                                  ? "#FB7185"
+                                  : "#FBBF24"
+                            : undefined
+                    }
                     radius={20}
                     seed="duel-gameover"
                     className="duel-sketch-card"
@@ -629,17 +654,76 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
                     <p className="duel-subcopy">
                         vs {opponentNickname || "stranger"}
                     </p>
-                    <SketchButton
-                        fill="#FFFFFF"
-                        onPastel={true}
-                        shadow={4}
-                        radius={12}
-                        seed="duel-next-opp"
-                        onClick={onNextOpponent}
-                        faceClassName="duel-primary-cta-face"
-                    >
-                        <span>next opponent</span>
-                    </SketchButton>
+
+                    {rematchStatus === "incoming" && (
+                        <span className="duel-phase-chip chip-yellow duel-rematch-badge">
+                            Opponent wants a rematch
+                        </span>
+                    )}
+                    {rematchStatus === "declined" && (
+                        <span className="duel-phase-chip chip-coral duel-rematch-badge">
+                            Opponent declined rematch
+                        </span>
+                    )}
+
+                    <div className="duel-gameover-actions">
+                        <SketchButton
+                            fill={
+                                rematchStatus === "incoming"
+                                    ? matchWinner === "draw"
+                                        ? "#4ECDC4"
+                                        : "#FFE566"
+                                    : "#FFFFFF"
+                            }
+                            onPastel={true}
+                            shadow={isDark ? 3 : 4}
+                            shadowColor={isDark ? "#0E1017" : undefined}
+                            radius={12}
+                            seed="duel-rematch"
+                            disabled={rematchStatus === "waiting"}
+                            onClick={onRequestRematch}
+                            className={`duel-rematch-btn ${
+                                rematchStatus === "waiting"
+                                    ? "is-waiting"
+                                    : rematchStatus === "incoming"
+                                      ? "is-incoming"
+                                      : ""
+                            }`}
+                            faceClassName="duel-primary-cta-face"
+                        >
+                            {rematchStatus === "waiting" ? (
+                                <>
+                                    <RefreshCw size={14} strokeWidth={2.5} className="spin-slow" />
+                                    <span>Waiting for opponent...</span>
+                                </>
+                            ) : rematchStatus === "incoming" ? (
+                                <>
+                                    <Check size={15} strokeWidth={2.6} />
+                                    <span>Accept Rematch</span>
+                                </>
+                            ) : (
+                                <>
+                                    <RefreshCw size={14} strokeWidth={2.5} />
+                                    <span>Rematch</span>
+                                </>
+                            )}
+                        </SketchButton>
+
+                        <SketchButton
+                            fill="#FAFADF"
+                            onPastel={true}
+                            shadow={3}
+                            shadowColor={isDark ? "#0E1017" : undefined}
+                            radius={12}
+                            seed="duel-next-opp"
+                            onClick={onNextOpponent}
+                            className="duel-leave-match-btn"
+                            faceClassName="duel-secondary-cta-face"
+                        >
+                            <LogOut size={13} strokeWidth={2.4} />
+                            <span>Leave / New Match</span>
+                        </SketchButton>
+                    </div>
                 </SketchSurface>
             </motion.div>
         );
@@ -784,6 +868,7 @@ export const DuelClashStage: React.FC<DuelClashStageProps> = ({
                 <SketchSurface
                     fill={neutralCardFill}
                     shadow={5}
+                    shadowColor={isDark ? "#C084FC" : undefined}
                     radius={20}
                     seed={`clash-${roundKey}`}
                     className="duel-sketch-card clash-card-overflow"

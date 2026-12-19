@@ -200,10 +200,10 @@
 }
 
 [data-theme="dark"] .profile-modal-card.is-neobrutal {
-    background: #111111;
-    border-color: #FFFFFF;
-    box-shadow: 6px 6px 0px 0px #FFFFFF;
-    color: #FFFFFF;
+    background: #161925;
+    border-color: #e6dfd1;
+    box-shadow: 6px 6px 0px 0px var(--arcade-shadow-lavender);
+    color: #f2ede4;
 }
 
 [data-theme="dark"] .profile-modal-card.is-neobrutal .modal-heading,
@@ -212,35 +212,33 @@
 [data-theme="dark"] .profile-modal-card.is-neobrutal .section-block-title,
 [data-theme="dark"] .profile-modal-card.is-neobrutal .form-label,
 [data-theme="dark"] .profile-modal-card.is-neobrutal .profile-status-badge.status-online {
-    color: #FFFFFF;
+    color: #f2ede4;
 }
 
 [data-theme="dark"] .profile-modal-card.is-neobrutal .modal-sub,
 [data-theme="dark"] .profile-modal-card.is-neobrutal .section-block-desc,
 [data-theme="dark"] .profile-modal-card.is-neobrutal .profile-meta-row {
-    color: #B8B8C4;
+    color: #9499ad;
 }
 
 [data-theme="dark"] .profile-modal-card.is-neobrutal .profile-session-card,
 [data-theme="dark"] .profile-modal-card.is-neobrutal .form-input,
 [data-theme="dark"] .profile-modal-card.is-neobrutal .modal-close-btn,
 [data-theme="dark"] .profile-modal-card.is-neobrutal .btn-secondary-action {
-    background: #1C1C21;
-    border-color: #FFFFFF;
-    box-shadow: 3px 3px 0px 0px #FFFFFF;
-    color: #FFFFFF;
+    background: #0b0d13;
+    border-color: #e6dfd1;
+    box-shadow: 4px 4px 0px 0px var(--arcade-shadow-teal);
+    color: #f2ede4;
 }
 
 [data-theme="dark"] .profile-modal-card.is-neobrutal .profile-section-block {
-    border-top-color: #FFFFFF;
+    border-top-color: rgba(230, 223, 209, 0.24);
 }
 
-[data-theme="dark"] .profile-modal-card.is-neobrutal .btn-primary-action {
-    border-color: #FFFFFF;
-    box-shadow: 3px 3px 0px 0px #FFFFFF;
-}
-
-[data-theme="dark"] .profile-modal-card.is-neobrutal .btn-danger-outline {
-    border-color: #FFFFFF;
-    box-shadow: 3px 3px 0px 0px #FFFFFF;
+[data-theme="dark"] .profile-modal-card.is-neobrutal .btn-primary-action,
+[data-theme="dark"] .profile-modal-card.is-neobrutal .btn-danger-outline,
+[data-theme="dark"] .profile-modal-card.is-neobrutal .delete-confirm-box,
+[data-theme="dark"] .profile-modal-card.is-neobrutal .btn-danger-confirm {
+    border-color: #e6dfd1;
+    box-shadow: 4px 4px 0px 0px var(--arcade-shadow-amber);
 }
