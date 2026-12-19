@@ -4,7 +4,38 @@
         <meta charset="UTF-8" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>frontend</title>
+        <title>CHEIRON — Hand-Gesture Rock Paper Scissors</title>
+        <meta
+            name="description"
+            content="Challenge real players to rock-paper-scissors with your camera and live hand gestures."
+        />
+        <meta name="theme-color" content="#fafadf" />
+        <meta property="og:title" content="CHEIRON — Hand-Gesture Rock Paper Scissors" />
+        <meta
+            property="og:description"
+            content="Challenge real players to rock-paper-scissors with your camera and live hand gestures."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="CHEIRON" />
+        <meta name="twitter:card" content="summary" />
+        <meta
+            name="twitter:title"
+            content="CHEIRON — Hand-Gesture Rock Paper Scissors"
+        />
+        <meta
+            name="twitter:description"
+            content="Challenge real players to rock-paper-scissors with your camera and live hand gestures."
+        />
+        <script>
+            try {
+                const theme = localStorage.getItem("cheiron-theme");
+                if (theme === "light" || theme === "dark") {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch {
+                // Theme storage is optional.
+            }
+        </script>
     </head>
     <body>
         <div id="root"></div>

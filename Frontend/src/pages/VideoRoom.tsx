@@ -19,7 +19,7 @@ import {
     LogOut,
 } from "lucide-react";
 import { useNickname } from "../context/NicknameContext";
-import { useTheme } from "../context/ThemeContext";
+import { useTheme } from "../context/theme";
 import { initPlayer, getSessionDetails, getIceServers } from "../service/service";
 import { config } from "../config/Config";
 import { ProfileModal } from "../components/ProfileModal";
@@ -74,7 +74,6 @@ export function VideoRoom() {
     const isInitiatorRef = useRef<boolean>(false);
     const iceRestartAttemptsRef = useRef<number>(0);
     const nicknameRef = useRef<string>(nickname);
-    nicknameRef.current = nickname;
     const pendingCandidatesRef = useRef<RTCIceCandidateInit[]>([]);
     const latestCoordinatesRef = useRef<number[] | null>(null);
     const gamePhaseRef = useRef<"waiting" | "warmup" | "countdown" | "blackout" | "reveal" | "round_break" | "game_over">("waiting");
@@ -124,6 +123,10 @@ export function VideoRoom() {
     }, [round]);
 
     useEffect(() => {
+        nicknameRef.current = nickname;
+    }, [nickname]);
+
+    useEffect(() => {
         gamePhaseRef.current = gamePhase;
         if (gamePhase !== "blackout") {
             latestCoordinatesRef.current = null;
@@ -141,8 +144,7 @@ export function VideoRoom() {
                 );
                 const landmarker = await HandLandmarker.createFromOptions(vision, {
                     baseOptions: {
-                        modelAssetPath:
-                            "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+                        modelAssetPath: `${window.location.origin}/hand_landmarker.task`,
                     },
                     runningMode: "VIDEO",
                     numHands: 1,
@@ -1039,7 +1041,7 @@ export function VideoRoom() {
             teardownPeerConnection();
             socketRef.current?.disconnect();
         };
-    }, [initLocalMedia, setupPeerConnection, teardownPeerConnection]);
+    }, [initLocalMedia, setUserData, setupPeerConnection, teardownPeerConnection]);
 
     // Action: Next Partner
     // Cuts the current call, immediately returns back to original proportions, and searches for a new partner
@@ -1119,7 +1121,7 @@ export function VideoRoom() {
           : neutralSurfaceFill;
 
     return (
-        <main className="arena-page">
+        <main id="main-content" className="arena-page" tabIndex={-1}>
             <div className="arena-paper-dots" aria-hidden="true" />
             <SketchArenaDoodles />
 

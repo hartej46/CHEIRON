@@ -95,7 +95,9 @@ class SoundManager {
                     console.debug("Audio play blocked by browser policy:", err);
                 });
             }
-        } catch {}
+        } catch (error) {
+            console.debug("Unable to play round win sound:", error);
+        }
     }
 
     public playRoundLoss() {
@@ -109,14 +111,18 @@ class SoundManager {
                     console.debug("Audio play blocked by browser policy:", err);
                 });
             }
-        } catch {}
+        } catch (error) {
+            console.debug("Unable to play round loss sound:", error);
+        }
     }
 
     public setVolume(val: number) {
         this.volume = Math.max(0, Math.min(1, val));
         try {
             localStorage.setItem("cheiron_sfx_volume", this.volume.toString());
-        } catch {}
+        } catch {
+            // Storage may be unavailable; keep the in-memory volume setting.
+        }
         this.applyVolume();
     }
 
@@ -128,7 +134,9 @@ class SoundManager {
         this.isMuted = !this.isMuted;
         try {
             localStorage.setItem("cheiron_sfx_muted", this.isMuted.toString());
-        } catch {}
+        } catch {
+            // Storage may be unavailable; keep the in-memory mute setting.
+        }
         this.applyVolume();
         return this.isMuted;
     }

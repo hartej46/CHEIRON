@@ -1,0 +1,246 @@
+/* Shared neobrutalist profile modal styles. */
+
+/* ==========================================================================
+   NEOBRUTALIST PROFILE MODAL (shared by the landing page and match room)
+   ========================================================================== */
+
+.modal-backdrop.is-neobrutal {
+    background: rgba(17, 17, 17, 0.45);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.profile-modal-card.is-neobrutal {
+    --sketch-radius-box: 185px 14px 205px 16px / 14px 195px 15px 215px;
+    --sketch-radius-pill: 140px 14px 120px 16px / 14px 110px 16px 135px;
+    --sketch-radius-circle: 54% 46% 48% 52% / 47% 53% 45% 55%;
+    background: #FAFADF;
+    border: 2.5px solid #111111;
+    border-radius: var(--sketch-radius-box);
+    box-shadow: 6px 6px 0px 0px #111111;
+    color: #111111;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.profile-modal-card.is-neobrutal .profile-header-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    background: #FFE566;
+    border: 2px solid #111111;
+    border-radius: var(--sketch-radius-pill);
+    color: #111111;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: lowercase;
+    margin-bottom: 6px;
+    transform: rotate(-1.5deg);
+}
+
+.profile-modal-card.is-neobrutal .modal-heading {
+    color: #111111;
+    font-weight: 800;
+    text-transform: lowercase;
+}
+
+.profile-modal-card.is-neobrutal .modal-sub,
+.profile-modal-card.is-neobrutal .section-block-desc,
+.profile-modal-card.is-neobrutal .profile-meta-row {
+    color: #555555;
+}
+
+.profile-modal-card.is-neobrutal .modal-close-btn {
+    background: #FFFFFF;
+    border: 2px solid #111111;
+    box-shadow: 3px 3px 0px 0px #111111;
+    color: #111111;
+    border-radius: var(--sketch-radius-pill);
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+
+.profile-modal-card.is-neobrutal .modal-close-btn:hover {
+    background: #F9A8B8;
+    transform: translate(1.5px, 1.5px);
+    box-shadow: 1.5px 1.5px 0px 0px #111111;
+}
+
+.profile-modal-card.is-neobrutal .modal-close-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+}
+
+.profile-modal-card.is-neobrutal .profile-session-card {
+    background: #FFFFFF;
+    border: 2px solid #111111;
+    box-shadow: 4px 4px 0px 0px #111111;
+    border-radius: var(--sketch-radius-box);
+}
+
+.profile-modal-card.is-neobrutal .profile-avatar {
+    background: #4ECDC4;
+    border: 2px solid #111111;
+    border-radius: var(--sketch-radius-circle);
+    color: #111111;
+}
+
+.profile-modal-card.is-neobrutal .profile-identity-name,
+.profile-modal-card.is-neobrutal .meta-value,
+.profile-modal-card.is-neobrutal .section-block-title {
+    color: #111111;
+    text-transform: lowercase;
+}
+
+.profile-modal-card.is-neobrutal .profile-status-badge.status-online {
+    color: #111111;
+    font-weight: 700;
+}
+
+.profile-modal-card.is-neobrutal .status-indicator-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--sketch-radius-circle);
+    background: #4ECDC4;
+    border: 1.5px solid #111111;
+    display: inline-block;
+}
+
+.profile-modal-card.is-neobrutal .profile-section-block {
+    border-top: 2px dashed #111111;
+}
+
+.profile-modal-card.is-neobrutal .section-block-title.text-danger {
+    color: #E8635A;
+}
+
+.profile-modal-card.is-neobrutal .form-label {
+    color: #111111;
+    font-weight: 700;
+    text-transform: lowercase;
+}
+
+.profile-modal-card.is-neobrutal .form-input {
+    background: #FFFFFF;
+    border: 2px solid #111111;
+    box-shadow: 3px 3px 0px 0px #111111;
+    color: #111111;
+    border-radius: var(--sketch-radius-pill);
+}
+
+.profile-modal-card.is-neobrutal .form-input:focus {
+    border-color: #111111;
+    box-shadow: 4px 4px 0px 0px #4ECDC4;
+}
+
+.profile-modal-card.is-neobrutal .btn-primary-action {
+    background: #4ECDC4;
+    color: #111111;
+    border: 2px solid #111111;
+    border-radius: var(--sketch-radius-pill);
+    box-shadow: 3px 3px 0px 0px #111111;
+    font-weight: 800;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.profile-modal-card.is-neobrutal .btn-primary-action:hover:not(:disabled) {
+    background: #4ECDC4;
+    transform: translate(1.5px, 1.5px);
+    box-shadow: 1.5px 1.5px 0px 0px #111111;
+}
+
+.profile-modal-card.is-neobrutal .btn-primary-action:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+}
+
+.profile-modal-card.is-neobrutal .btn-danger-outline {
+    background: #E8635A;
+    color: #FFFFFF;
+    border: 2px solid #111111;
+    border-radius: var(--sketch-radius-pill);
+    box-shadow: 3px 3px 0px 0px #111111;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.profile-modal-card.is-neobrutal .btn-danger-outline:hover:not(:disabled) {
+    transform: translate(1.5px, 1.5px);
+    box-shadow: 1.5px 1.5px 0px 0px #111111;
+}
+
+.profile-modal-card.is-neobrutal .btn-danger-outline:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+}
+
+.profile-modal-card.is-neobrutal .delete-confirm-box {
+    background: #F9A8B8;
+    border: 2px solid #111111;
+    border-radius: var(--sketch-radius-box);
+    box-shadow: 3px 3px 0px 0px #111111;
+}
+
+.profile-modal-card.is-neobrutal .confirm-prompt-text {
+    color: #111111;
+    font-weight: 600;
+}
+
+.profile-modal-card.is-neobrutal .btn-secondary-action {
+    background: #FFFFFF;
+    border: 2px solid #111111;
+    border-radius: var(--sketch-radius-pill);
+    box-shadow: 2px 2px 0px 0px #111111;
+    color: #111111;
+}
+
+.profile-modal-card.is-neobrutal .btn-danger-confirm {
+    background: #E8635A;
+    border: 2px solid #111111;
+    border-radius: var(--sketch-radius-pill);
+    box-shadow: 2px 2px 0px 0px #111111;
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .profile-modal-card.is-neobrutal {
+    background: #111111;
+    border-color: #FFFFFF;
+    box-shadow: 6px 6px 0px 0px #FFFFFF;
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .profile-modal-card.is-neobrutal .modal-heading,
+[data-theme="dark"] .profile-modal-card.is-neobrutal .profile-identity-name,
+[data-theme="dark"] .profile-modal-card.is-neobrutal .meta-value,
+[data-theme="dark"] .profile-modal-card.is-neobrutal .section-block-title,
+[data-theme="dark"] .profile-modal-card.is-neobrutal .form-label,
+[data-theme="dark"] .profile-modal-card.is-neobrutal .profile-status-badge.status-online {
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .profile-modal-card.is-neobrutal .modal-sub,
+[data-theme="dark"] .profile-modal-card.is-neobrutal .section-block-desc,
+[data-theme="dark"] .profile-modal-card.is-neobrutal .profile-meta-row {
+    color: #B8B8C4;
+}
+
+[data-theme="dark"] .profile-modal-card.is-neobrutal .profile-session-card,
+[data-theme="dark"] .profile-modal-card.is-neobrutal .form-input,
+[data-theme="dark"] .profile-modal-card.is-neobrutal .modal-close-btn,
+[data-theme="dark"] .profile-modal-card.is-neobrutal .btn-secondary-action {
+    background: #1C1C21;
+    border-color: #FFFFFF;
+    box-shadow: 3px 3px 0px 0px #FFFFFF;
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .profile-modal-card.is-neobrutal .profile-section-block {
+    border-top-color: #FFFFFF;
+}
+
+[data-theme="dark"] .profile-modal-card.is-neobrutal .btn-primary-action {
+    border-color: #FFFFFF;
+    box-shadow: 3px 3px 0px 0px #FFFFFF;
+}
+
+[data-theme="dark"] .profile-modal-card.is-neobrutal .btn-danger-outline {
+    border-color: #FFFFFF;
+    box-shadow: 3px 3px 0px 0px #FFFFFF;
+}
