@@ -549,6 +549,14 @@
     font-weight: 500;
 }
 
+.landing-field-hint {
+    margin: -4px 0 0;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--nb-ink-muted);
+}
+
 .landing-error-text {
     margin: 2px 0 0;
     font-size: 13px;
@@ -1182,6 +1190,16 @@
     .landing-top-bar {
         padding: 16px 22px 8px;
     }
+
+    .landing-doodles-layer .deco-star-tl {
+        top: 132px;
+        left: auto;
+        right: 10px;
+    }
+
+    .landing-doodles-layer .deco-spark-cl {
+        display: none;
+    }
 }
 
 @media (max-width: 640px) {
@@ -1198,6 +1216,11 @@
     }
 
     .landing-brand-tag {
+        display: none;
+    }
+
+    .landing-doodles-layer .deco-star-tl,
+    .landing-doodles-layer .deco-spark-cl {
         display: none;
     }
 
