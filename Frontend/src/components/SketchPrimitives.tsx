@@ -1,5 +1,4 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
 
@@ -415,32 +414,8 @@ interface ThemeToggleButtonProps {
     iconOnly?: boolean;
 }
 
-type ViewTransitionDocument = Document & {
-    startViewTransition?: (updateCallback: () => void) => {
-        ready: Promise<void>;
-        finished: Promise<void>;
-    };
-};
-
 /**
- * Generates an 8-point 4-tipped starburst clip-path polygon alternating outer tips
- * (0deg, 90deg, 180deg, 270deg) and concave inner corners (45deg, 135deg, 225deg, 315deg).
- */
-function createStarPolygon(cx: number, cy: number, outerR: number, innerR: number): string {
-    const points: string[] = [];
-    for (let i = 0; i < 8; i++) {
-        const angle = (i * Math.PI) / 4;
-        const r = i % 2 === 0 ? outerR : innerR;
-        const px = cx + r * Math.cos(angle);
-        const py = cy + r * Math.sin(angle);
-        points.push(`${px.toFixed(1)}px ${py.toFixed(1)}px`);
-    }
-    return `polygon(${points.join(", ")})`;
-}
-
-/**
- * Tactile Light/Dark theme switch button styled in hand-drawn Neobrutalism
- * with a 60fps View Transitions API 4-point starburst iris reveal.
+ * Tactile Light/Dark theme switch button styled in hand-drawn Neobrutalism.
  */
 export const ThemeToggleButton: React.FC<ThemeToggleButtonProps> = ({
     seed = "theme-toggle",
@@ -449,62 +424,6 @@ export const ThemeToggleButton: React.FC<ThemeToggleButtonProps> = ({
 }) => {
     const { isDark, toggleTheme } = useTheme();
 
-    const handleToggle = async (e: React.MouseEvent<HTMLButtonElement>) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        const x = rect.left + rect.width / 2;
-        const y = rect.top + rect.height / 2;
-
-        const doc = document as ViewTransitionDocument;
-        const prefersReducedMotion =
-            typeof window !== "undefined" &&
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        if (typeof doc.startViewTransition !== "function" || prefersReducedMotion) {
-            toggleTheme();
-            return;
-        }
-
-        const maxDist = Math.hypot(
-            Math.max(x, window.innerWidth - x),
-            Math.max(y, window.innerHeight - y)
-        );
-        const endOuterR = maxDist / 0.3 + 50;
-
-        document.documentElement.classList.add("theme-view-transitioning");
-        let transition: { ready: Promise<void>; finished: Promise<void> };
-        try {
-            transition = doc.startViewTransition(() => {
-                flushSync(() => {
-                    toggleTheme();
-                });
-            });
-        } catch {
-            document.documentElement.classList.remove("theme-view-transitioning");
-            toggleTheme();
-            return;
-        }
-
-        try {
-            await transition.ready;
-            document.documentElement.classList.remove("theme-view-transitioning");
-            document.documentElement.animate(
-                {
-                    clipPath: [
-                        createStarPolygon(x, y, 0, 0),
-                        createStarPolygon(x, y, endOuterR, endOuterR * 0.3),
-                    ],
-                },
-                {
-                    duration: 550,
-                    easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-                    pseudoElement: "::view-transition-new(root)",
-                }
-            );
-        } catch {
-            document.documentElement.classList.remove("theme-view-transitioning");
-        }
-    };
-
     return (
         <SketchButton
             fill={isDark ? "#FFE566" : "#1C1C21"}
@@ -512,7 +431,7 @@ export const ThemeToggleButton: React.FC<ThemeToggleButtonProps> = ({
             shadow={3}
             radius={999}
             seed={seed}
-            onClick={handleToggle}
+            onClick={toggleTheme}
             className={`nb-theme-toggle-btn ${className}`}
             faceClassName={`nb-theme-toggle-face ${isDark ? "is-dark" : "is-light"} ${
                 iconOnly ? "is-icon-only" : ""
@@ -520,9 +439,7 @@ export const ThemeToggleButton: React.FC<ThemeToggleButtonProps> = ({
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             title={isDark ? "Switch to light mode" : "Switch to dark mode"}
         >
-            <span key={isDark ? "sun" : "moon"} className="nb-theme-toggle-icon">
-                {isDark ? <Sun size={15} strokeWidth={2.5} /> : <Moon size={15} strokeWidth={2.5} />}
-            </span>
+            {isDark ? <Sun size={15} strokeWidth={2.5} /> : <Moon size={15} strokeWidth={2.5} />}
             {!iconOnly && <span>{isDark ? "light" : "dark"}</span>}
         </SketchButton>
     );
