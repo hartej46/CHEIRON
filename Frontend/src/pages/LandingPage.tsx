@@ -14,12 +14,8 @@ import {
 } from "lucide-react";
 import { checkBackendHealth, initPlayer } from "../service/service";
 import { useNickname } from "../context/NicknameContext";
-import { useTheme } from "../context/theme";
+import { useTheme } from "../context/ThemeContext";
 import { ProfileModal } from "../components/ProfileModal";
-import {
-    getNicknameError,
-    NICKNAME_MAX_LENGTH,
-} from "../utils/nickname";
 import {
     SculptedHandSVG,
     type NormalizedMove,
@@ -154,8 +150,8 @@ export function LandingPage({ onStart }: LandingPageProps) {
             const possibleMoves: NormalizedMove[] = ["rock", "paper", "scissors"];
             const randomOpp = possibleMoves[Math.floor(Math.random() * possibleMoves.length)];
 
-            let winner: "user" | "opponent" | "draw";
-            let status: string;
+            let winner: "user" | "opponent" | "draw" = "draw";
+            let status = "round tied!";
 
             if (chosenMove === randomOpp) {
                 winner = "draw";
@@ -195,7 +191,7 @@ export function LandingPage({ onStart }: LandingPageProps) {
         [simIsAnimating]
     );
 
-    const requestMediaPermissions = async (): Promise<MediaStream | null> => {
+    const requestMediaPermissions = async (): Promise<boolean> => {
         setMediaError(null);
         setPermissionStatus("requesting");
 
@@ -204,7 +200,7 @@ export function LandingPage({ onStart }: LandingPageProps) {
             setMediaError(
                 "Your browser does not support camera and microphone access. Please use Chrome, Safari, or Firefox."
             );
-            return null;
+            return false;
         }
 
         try {
@@ -215,7 +211,7 @@ export function LandingPage({ onStart }: LandingPageProps) {
             setPreviewStream(stream);
             setPermissionStatus("granted");
             setMediaError(null);
-            return stream;
+            return true;
         } catch (error: unknown) {
             setPermissionStatus("denied");
             if (previewStream) {
@@ -236,7 +232,7 @@ export function LandingPage({ onStart }: LandingPageProps) {
                     "Camera and microphone access is required to enter. Please grant permission."
                 );
             }
-            return null;
+            return false;
         }
     };
 
@@ -245,18 +241,20 @@ export function LandingPage({ onStart }: LandingPageProps) {
         const trimmedNickname = nicknameInput.trim();
 
         // 1. Validate username on frontend
-        const nicknameError = getNicknameError(trimmedNickname);
-        if (nicknameError) {
-            setValidationError(nicknameError);
+        if (!trimmedNickname) {
+            setValidationError("Please enter your name to continue.");
+            return;
+        }
+
+        if (trimmedNickname.length <= 2) {
+            setValidationError("Name must be greater than 2 characters.");
             return;
         }
 
         // 2. Strict JS Permission Check
-        let streamToRelease = previewStream;
         let isPermitted = permissionStatus === "granted" && previewStream !== null;
         if (!isPermitted) {
-            streamToRelease = await requestMediaPermissions();
-            isPermitted = streamToRelease !== null;
+            isPermitted = await requestMediaPermissions();
         }
 
         // If permission was not given, do not allow entering
@@ -265,7 +263,7 @@ export function LandingPage({ onStart }: LandingPageProps) {
         }
 
         // 3. Stop preview stream so tracks are freed for the video room
-        streamToRelease?.getTracks().forEach((track) => track.stop());
+        previewStream?.getTracks().forEach((track) => track.stop());
         setPreviewStream(null);
 
         // 4. Submit session initiation/update request to backend
@@ -318,10 +316,12 @@ export function LandingPage({ onStart }: LandingPageProps) {
                 : subCardFill;
 
     return (
-        <main id="main-content" className="cheiron-landing" tabIndex={-1}>
+        <main className="cheiron-landing">
             {/* Sketchbook Texture + Floating Hand-Drawn Doodles */}
             <div className="landing-paper-dots" aria-hidden="true" />
-            <SketchArenaDoodles variant="landing" />
+            <div className="landing-doodles-layer" aria-hidden="true">
+                <SketchArenaDoodles variant="landing" />
+            </div>
 
             {/* Top Navigation Bar */}
             <header className="landing-top-bar">
@@ -473,9 +473,7 @@ export function LandingPage({ onStart }: LandingPageProps) {
                                 <label htmlFor="nickname" className="landing-field-label">
                                     <span>nickname</span>
                                     {nicknameInput.length > 0 && (
-                                        <span className="char-count">
-                                            {nicknameInput.length} / {NICKNAME_MAX_LENGTH}
-                                        </span>
+                                        <span className="char-count">{nicknameInput.length} / 20</span>
                                     )}
                                 </label>
 
@@ -493,7 +491,7 @@ export function LandingPage({ onStart }: LandingPageProps) {
                                         id="nickname"
                                         name="nickname"
                                         type="text"
-                                        maxLength={NICKNAME_MAX_LENGTH}
+                                        maxLength={20}
                                         value={nicknameInput}
                                         onChange={(event) => {
                                             setUserTypedNickname(event.target.value);
@@ -505,25 +503,17 @@ export function LandingPage({ onStart }: LandingPageProps) {
                                         autoComplete="off"
                                         autoFocus={!isLoggedIn}
                                         aria-invalid={Boolean(validationError)}
-                                        aria-describedby={
-                                            validationError || apiError
-                                                ? "nickname-help nickname-error"
-                                                : "nickname-help"
-                                        }
                                     />
                                 </SketchSurface>
 
-                                <p id="nickname-help" className="landing-field-hint">
-                                    Use 3–16 letters, numbers, underscores (_), or hyphens (-).
-                                </p>
-
-                                {(validationError || apiError) && (
-                                    <p
-                                        id="nickname-error"
-                                        className="landing-error-text"
-                                        role="alert"
-                                    >
-                                        {validationError || apiError}
+                                {validationError && (
+                                    <p className="landing-error-text" role="alert">
+                                        {validationError}
+                                    </p>
+                                )}
+                                {apiError && (
+                                    <p className="landing-error-text" role="alert">
+                                        {apiError}
                                     </p>
                                 )}
                             </div>
@@ -683,7 +673,7 @@ export function LandingPage({ onStart }: LandingPageProps) {
                                 </div>
 
                                 <div className="sim-score-divider">
-                                    <span className="sim-round-label">practice round</span>
+                                    <span className="sim-round-label">round 3 of 5</span>
                                     <div className="sim-vs-row">
                                         <SketchDivider
                                             orientation="vertical"

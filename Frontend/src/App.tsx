@@ -1,5 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
-import { MotionConfig } from "framer-motion";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
     BrowserRouter,
     Navigate,
@@ -15,51 +14,37 @@ import {
 import { ThemeProvider } from "./context/ThemeContext";
 import { SketchSurface } from "./components/SketchPrimitives";
 import { LandingPage } from "./pages/LandingPage";
+import { VideoRoom } from "./pages/VideoRoom";
 import {
     clearSession,
     getSessionDetails,
     initPlayer,
     type GuestProfile,
 } from "./service/service";
-import { getNicknameError } from "./utils/nickname";
-
-const VideoRoom = lazy(() =>
-    import("./pages/VideoRoom").then((module) => ({ default: module.VideoRoom }))
-);
-
-function SessionCheckingCard({ copy = "checking your session..." }: { copy?: string }) {
-    return (
-        <main id="main-content" className="cheiron-landing cheiron-checking-state" tabIndex={-1}>
-            <div className="landing-paper-dots" aria-hidden="true" />
-            <SketchSurface
-                as="section"
-                shadow={4}
-                radius={20}
-                seed="session-checking-card"
-                innerClassName="checking-card-inner"
-                aria-busy="true"
-            >
-                <p className="checking-eyebrow">cheiron · video duels</p>
-                <p className="checking-copy">{copy}</p>
-            </SketchSurface>
-        </main>
-    );
-}
 
 function RoomRoute() {
     const { nickname, isCheckingSession } = useNickname();
 
     if (isCheckingSession) {
-        return <SessionCheckingCard />;
+        return (
+            <main className="cheiron-landing cheiron-checking-state">
+                <div className="landing-paper-dots" aria-hidden="true" />
+                <SketchSurface
+                    as="section"
+                    shadow={4}
+                    radius={20}
+                    seed="session-checking-card"
+                    innerClassName="checking-card-inner"
+                    aria-busy="true"
+                >
+                    <p className="checking-eyebrow">cheiron · video duels</p>
+                    <p className="checking-copy">checking your session...</p>
+                </SketchSurface>
+            </main>
+        );
     }
 
-    return nickname ? (
-        <Suspense fallback={<SessionCheckingCard copy="loading the arena..." />}>
-            <VideoRoom />
-        </Suspense>
-    ) : (
-        <Navigate to="/" replace />
-    );
+    return nickname ? <VideoRoom /> : <Navigate to="/" replace />;
 }
 
 function LandingRoute({ onStart }: { onStart: (nickname: string) => void }) {
@@ -76,16 +61,11 @@ function AppRoutes() {
     };
 
     return (
-        <>
-            <a className="skip-link" href="#main-content">
-                Skip to main content
-            </a>
-            <Routes>
-                <Route path="/" element={<LandingRoute onStart={handleStart} />} />
-                <Route path="/room" element={<RoomRoute />} />
-                <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-        </>
+        <Routes>
+            <Route path="/" element={<LandingRoute onStart={handleStart} />} />
+            <Route path="/room" element={<RoomRoute />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
     );
 }
 
@@ -153,9 +133,8 @@ function App() {
 
     const updateUsername = useCallback(async (newNickname: string) => {
         const trimmed = newNickname.trim();
-        const nicknameError = getNicknameError(trimmed);
-        if (nicknameError) {
-            throw new Error(nicknameError);
+        if (trimmed.length <= 2) {
+            throw new Error("Username must be greater than 2 characters.");
         }
         const response = await initPlayer(trimmed);
         if (response && response.profile) {
@@ -196,16 +175,15 @@ function App() {
     );
 
     return (
-        <MotionConfig reducedMotion="user">
-            <ThemeProvider>
-                <NicknameContext.Provider value={contextValue}>
-                    <BrowserRouter>
-                        <AppRoutes />
-                    </BrowserRouter>
-                </NicknameContext.Provider>
-            </ThemeProvider>
-        </MotionConfig>
+        <ThemeProvider>
+            <NicknameContext.Provider value={contextValue}>
+                <BrowserRouter>
+                    <AppRoutes />
+                </BrowserRouter>
+            </NicknameContext.Provider>
+        </ThemeProvider>
     );
 }
 
 export default App;
+

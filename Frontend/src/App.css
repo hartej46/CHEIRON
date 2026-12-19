@@ -2,27 +2,6 @@
     min-height: 100vh;
 }
 
-.skip-link {
-    position: fixed;
-    top: 10px;
-    left: 10px;
-    z-index: 2000;
-    padding: 10px 14px;
-    border: 2px solid #111111;
-    border-radius: 10px;
-    background: #ffe566;
-    color: #111111;
-    font-weight: 700;
-    transform: translateY(-200%);
-}
-
-.skip-link:focus,
-.skip-link:focus-visible {
-    outline: 2.5px dashed #111111;
-    outline-offset: 3px;
-    transform: translateY(0);
-}
-
 .landing-page,
 .room-page {
     min-height: 100vh;

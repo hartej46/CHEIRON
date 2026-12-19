@@ -1,7 +1,6 @@
 import { AxiosError } from "axios";
 import { apiClient } from "./apiClient.ts";
 import { setStoredToken, removeStoredToken } from "../utils/storage.ts";
-import { getNicknameError } from "../utils/nickname.ts";
 
 export interface GuestProfile {
     nickname: string;
@@ -30,11 +29,8 @@ export const initPlayer = async (
     const nickname = typeof userData === "string" ? userData : userData?.nickname;
     const trimmed = nickname ? nickname.trim() : undefined;
 
-    if (trimmed !== undefined) {
-        const nicknameError = getNicknameError(trimmed);
-        if (nicknameError) {
-            throw new Error(nicknameError);
-        }
+    if (trimmed !== undefined && trimmed.length <= 2) {
+        throw new Error("Username must be greater than 2 characters.");
     }
 
     const payload = trimmed ? { nickname: trimmed } : {};
