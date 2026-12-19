@@ -1,7 +1,8 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Moon, Sun } from "lucide-react";
-import { useTheme } from "../context/ThemeContext";
+import { useTheme } from "../context/theme";
+import "../styles/sketch.css";
 
 /**
  * Deterministic PRNG (Mulberry32) so every hand-drawn shape stays stable
@@ -33,7 +34,7 @@ function hashSeed(input: number | string): number {
  * No straight horizontal or vertical segments are emitted: every edge gently
  * bows and wobbles with deterministic pencil variation.
  */
-export function buildSketchRectPath(
+function buildSketchRectPath(
     w: number,
     h: number,
     radius = 12,

@@ -1,6 +1,21 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { X, Trash2 } from "lucide-react";
 import { useNickname } from "../context/NicknameContext";
+import {
+    getNicknameError,
+    NICKNAME_MAX_LENGTH,
+} from "../utils/nickname";
+import "../styles/profile-modal.css";
+
+const FOCUSABLE_SELECTOR = [
+    "a[href]",
+    "button:not([disabled])",
+    "input:not([disabled]):not([type='hidden'])",
+    "select:not([disabled])",
+    "textarea:not([disabled])",
+    "[tabindex]:not([tabindex='-1'])",
+].join(",");
 
 interface ProfileModalProps {
     isOpen: boolean;
@@ -17,12 +32,13 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
 }) => {
     if (!isOpen) return null;
 
-    return (
+    return createPortal(
         <ProfileModalDialog
             onClose={onClose}
             onDeleted={onDeleted}
             variant={variant}
-        />
+        />,
+        document.body
     );
 };
 
@@ -44,31 +60,97 @@ const ProfileModalDialog: React.FC<Omit<ProfileModalProps, "isOpen">> = ({
     const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
     const [isDeleting, setIsDeleting] = useState(false);
     const [deleteError, setDeleteError] = useState<string | null>(null);
+    const dialogRef = useRef<HTMLDivElement>(null);
+    const onCloseRef = useRef(onClose);
 
-    // Handle Escape key
     useEffect(() => {
+        onCloseRef.current = onClose;
+    }, [onClose]);
+
+    // Keep keyboard focus inside the dialog, make the page behind it inert,
+    // and restore the original trigger when the dialog closes.
+    useEffect(() => {
+        const dialog = dialogRef.current;
+        const previousFocus =
+            document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        const appRoot = document.getElementById("root");
+        const wasRootInert = appRoot?.inert ?? false;
+        const previousBodyOverflow = document.body.style.overflow;
+
+        if (appRoot) appRoot.inert = true;
+        document.body.style.overflow = "hidden";
+
+        const getFocusableElements = () =>
+            Array.from(
+                dialog?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR) ?? []
+            ).filter((element) => element.offsetParent !== null);
+
+        const initialTarget =
+            dialog?.querySelector<HTMLElement>("#update-nickname-input") ??
+            getFocusableElements()[0] ??
+            dialog;
+        initialTarget?.focus();
+
         const handleKeyDown = (event: KeyboardEvent) => {
             if (event.key === "Escape") {
-                onClose();
+                event.preventDefault();
+                onCloseRef.current();
+                return;
+            }
+
+            if (event.key !== "Tab" || !dialog) {
+                return;
+            }
+
+            const focusableElements = getFocusableElements();
+            if (focusableElements.length === 0) {
+                event.preventDefault();
+                dialog.focus();
+                return;
+            }
+
+            const firstElement = focusableElements[0];
+            const lastElement = focusableElements[focusableElements.length - 1];
+            const activeElement = document.activeElement;
+            const focusIsOutsideDialog = !dialog.contains(activeElement);
+
+            if (event.shiftKey) {
+                if (activeElement === firstElement || focusIsOutsideDialog) {
+                    event.preventDefault();
+                    lastElement.focus();
+                }
+            } else if (activeElement === lastElement || focusIsOutsideDialog) {
+                event.preventDefault();
+                firstElement.focus();
             }
         };
 
-        window.addEventListener("keydown", handleKeyDown);
-        return () => window.removeEventListener("keydown", handleKeyDown);
-    }, [onClose]);
+        document.addEventListener("keydown", handleKeyDown, true);
+
+        return () => {
+            document.removeEventListener("keydown", handleKeyDown, true);
+            document.body.style.overflow = previousBodyOverflow;
+            if (appRoot) appRoot.inert = wasRootInert;
+            if (previousFocus?.isConnected) previousFocus.focus();
+        };
+    }, []);
+
+    useEffect(() => {
+        if (!isConfirmingDelete) return;
+        const firstConfirmButton =
+            dialogRef.current?.querySelector<HTMLElement>(
+                ".delete-confirm-box button"
+            );
+        firstConfirmButton?.focus();
+    }, [isConfirmingDelete]);
 
     const handleUpdateUsername = async (event: React.FormEvent) => {
         event.preventDefault();
         const trimmed = usernameInput.trim();
+        const nicknameError = getNicknameError(trimmed);
 
-        if (!trimmed) {
-            setUpdateError("Please enter a username.");
-            setUpdateSuccess(null);
-            return;
-        }
-
-        if (trimmed.length <= 2) {
-            setUpdateError("Username must be greater than 2 characters.");
+        if (nicknameError) {
+            setUpdateError(nicknameError);
             setUpdateSuccess(null);
             return;
         }
@@ -115,11 +197,14 @@ const ProfileModalDialog: React.FC<Omit<ProfileModalProps, "isOpen">> = ({
             role="presentation"
         >
             <div
+                ref={dialogRef}
                 className={`modal-card profile-modal-card ${variant === "neobrutal" ? "is-neobrutal" : ""}`}
                 onClick={(e) => e.stopPropagation()}
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="profile-modal-title"
+                aria-describedby="profile-modal-description"
+                tabIndex={-1}
             >
                 {/* Header */}
                 <div className="modal-header">
@@ -128,7 +213,7 @@ const ProfileModalDialog: React.FC<Omit<ProfileModalProps, "isOpen">> = ({
                         <h2 id="profile-modal-title" className="modal-heading">
                             Player Profile
                         </h2>
-                        <p className="modal-sub">
+                        <p id="profile-modal-description" className="modal-sub">
                             Manage your display name and match identity
                         </p>
                     </div>
@@ -183,8 +268,9 @@ const ProfileModalDialog: React.FC<Omit<ProfileModalProps, "isOpen">> = ({
                 {/* Change Name */}
                 <section className="profile-section-block">
                     <h3 className="section-block-title">Display Name</h3>
-                    <p className="section-block-desc">
-                        The name shown to opponents during live matches.
+                    <p id="update-nickname-help" className="section-block-desc">
+                        The name shown to opponents during live matches. Use 3–16 letters,
+                        numbers, underscores (_), or hyphens (-).
                     </p>
 
                     <form onSubmit={handleUpdateUsername} className="update-username-form">
@@ -204,8 +290,14 @@ const ProfileModalDialog: React.FC<Omit<ProfileModalProps, "isOpen">> = ({
                                     }}
                                     placeholder="Enter new username"
                                     className="form-input"
-                                    maxLength={24}
+                                    maxLength={NICKNAME_MAX_LENGTH}
                                     autoComplete="off"
+                                    aria-invalid={Boolean(updateError)}
+                                    aria-describedby={
+                                        updateError
+                                            ? "update-nickname-help update-nickname-error"
+                                            : "update-nickname-help"
+                                    }
                                 />
                                 <button
                                     type="submit"
@@ -222,12 +314,20 @@ const ProfileModalDialog: React.FC<Omit<ProfileModalProps, "isOpen">> = ({
                         </div>
 
                         {updateError && (
-                            <p className="form-error" role="alert">
+                            <p
+                                id="update-nickname-error"
+                                className="form-error"
+                                role="alert"
+                            >
                                 {updateError}
                             </p>
                         )}
                         {updateSuccess && (
-                            <p className="form-success" role="status">
+                            <p
+                                id="update-nickname-success"
+                                className="form-success"
+                                role="status"
+                            >
                                 {updateSuccess}
                             </p>
                         )}

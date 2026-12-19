@@ -1,7 +1,7 @@
 import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Lock, LogOut, Play, RefreshCw, ShieldAlert, Trophy } from "lucide-react";
-import { useTheme } from "../context/ThemeContext";
+import { useTheme } from "../context/theme";
 import { SketchButton, SketchDivider, SketchSurface } from "./SketchPrimitives";
 
 export type NormalizedMove = "rock" | "paper" | "scissors" | "none";
@@ -38,7 +38,7 @@ interface DuelClashStageProps {
     onNextOpponent: () => void;
 }
 
-export function normalizeMove(raw?: string): NormalizedMove {
+function normalizeMove(raw?: string): NormalizedMove {
     const clean = (raw || "none").toLowerCase().trim();
     if (clean === "rock" || clean === "stone") return "rock";
     if (clean === "paper") return "paper";
@@ -53,7 +53,7 @@ export type ClashType =
     | "draw"
     | "forfeit";
 
-export function detectClashType(
+function detectClashType(
     userMove: NormalizedMove,
     oppMove: NormalizedMove,
     winner: "user" | "opponent" | "draw"

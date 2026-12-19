@@ -38,6 +38,7 @@
     color: var(--nb-ink);
     font-family: var(--nb-font);
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto;
     gap: 12px;
     padding: 14px 22px 18px;
@@ -72,191 +73,6 @@
 }
 
 /* ==========================================================================
-   SCATTERED HAND-DRAWN DECORATIVE DOODLE LAYER
-   ========================================================================== */
-
-.arena-doodles-layer {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    overflow: hidden;
-}
-
-.arena-deco {
-    position: absolute;
-    pointer-events: none;
-}
-
-.deco-star-tl {
-    top: 12px;
-    left: 20%;
-    transform: rotate(-14deg);
-    animation: nbSpinSlow 16s linear infinite;
-}
-
-.deco-blob-tr {
-    top: 12px;
-    right: 21%;
-    transform: rotate(12deg);
-}
-
-.deco-spark-cl {
-    top: 126px;
-    left: 41%;
-    transform: rotate(18deg);
-}
-
-.deco-squiggle-cr {
-    bottom: 92px;
-    right: 40.5%;
-    transform: rotate(-8deg);
-}
-
-.deco-blob-bl {
-    bottom: 20px;
-    left: 34%;
-    transform: rotate(-20deg);
-}
-
-.deco-star-br {
-    bottom: 20px;
-    right: 35%;
-    transform: rotate(16deg);
-}
-
-/* ==========================================================================
-   SKETCH PRIMITIVES (Hand-Drawn Wobbly Outlines & Tactile Press Physics)
-   ========================================================================== */
-
-.sketch-surface-root {
-    position: relative;
-    overflow: visible;
-    border-radius: var(--sketch-radius-box);
-}
-
-.sketch-svg-layer {
-    overflow: visible;
-    pointer-events: none;
-}
-
-.sketch-surface-shadow {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 0;
-    transform: translate(var(--sketch-shadow, 4px), var(--sketch-shadow, 4px));
-}
-
-.sketch-surface-bg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 1;
-}
-
-.sketch-surface-bg path {
-    transition: fill 0.2s ease;
-}
-
-.sketch-surface-top-stroke {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 12;
-}
-
-.sketch-surface-inner {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    height: 100%;
-    min-width: 0;
-    min-height: 0;
-}
-
-/* Buttons with mechanical Neobrutalist press-down into hard ink shadow */
-.sketch-btn-root {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-    border: none;
-    padding: 0;
-    margin: 0;
-    cursor: pointer;
-    user-select: none;
-    overflow: visible;
-    color: var(--nb-ink);
-    outline: none;
-}
-
-.sketch-btn-root:focus-visible .sketch-btn-face {
-    outline: 2px dashed var(--nb-ink);
-    outline-offset: 4px;
-}
-
-.sketch-btn-shadow {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 0;
-    transform: translate(var(--sketch-shadow, 4px), var(--sketch-shadow, 4px));
-}
-
-.sketch-btn-face {
-    position: relative;
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    transform: translate(0, 0);
-    transition: transform 0.1s ease;
-}
-
-.sketch-btn-face-svg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 0;
-}
-
-.sketch-btn-face-svg path {
-    transition: fill 0.15s ease;
-}
-
-.sketch-btn-content {
-    position: relative;
-    z-index: 2;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-}
-
-.sketch-btn-root:hover:not(:disabled) .sketch-btn-face {
-    transform: translate(2px, 2px);
-}
-
-.sketch-btn-root:active:not(:disabled) .sketch-btn-face {
-    transform: translate(var(--sketch-shadow, 4px), var(--sketch-shadow, 4px));
-}
-
-.sketch-btn-root.is-disabled,
-.sketch-btn-root:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-}
-
-.sketch-divider {
-    flex-shrink: 0;
-    display: block;
-}
-
-/* ==========================================================================
    TOP BAR & SCORECARD HUD
    ========================================================================== */
 
@@ -267,6 +83,7 @@
     grid-template-columns: minmax(160px, 1fr) auto minmax(160px, 1fr);
     align-items: start;
     gap: 16px;
+    min-width: 0;
 }
 
 .arena-brand-wrap {
@@ -489,6 +306,8 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
+    flex-wrap: wrap;
+    min-width: 0;
     gap: 10px;
     padding-top: 4px;
 }
@@ -1536,221 +1355,8 @@
 }
 
 /* ==========================================================================
-   NEOBRUTALIST PROFILE MODAL (Scoped only inside Arena so LandingPage stays isolated)
+   ARENA DARK BRUT MODE OVERRIDES ([data-theme="dark"])
    ========================================================================== */
-
-.modal-backdrop.is-neobrutal {
-    background: rgba(17, 17, 17, 0.45);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-}
-
-.profile-modal-card.is-neobrutal {
-    --sketch-radius-box: 185px 14px 205px 16px / 14px 195px 15px 215px;
-    --sketch-radius-pill: 140px 14px 120px 16px / 14px 110px 16px 135px;
-    --sketch-radius-circle: 54% 46% 48% 52% / 47% 53% 45% 55%;
-    background: #FAFADF;
-    border: 2.5px solid #111111;
-    border-radius: var(--sketch-radius-box);
-    box-shadow: 6px 6px 0px 0px #111111;
-    color: #111111;
-    font-family: 'DM Sans', sans-serif;
-}
-
-.profile-modal-card.is-neobrutal .profile-header-tag {
-    display: inline-block;
-    padding: 2px 10px;
-    background: #FFE566;
-    border: 2px solid #111111;
-    border-radius: var(--sketch-radius-pill);
-    color: #111111;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    text-transform: lowercase;
-    margin-bottom: 6px;
-    transform: rotate(-1.5deg);
-}
-
-.profile-modal-card.is-neobrutal .modal-heading {
-    color: #111111;
-    font-weight: 800;
-    text-transform: lowercase;
-}
-
-.profile-modal-card.is-neobrutal .modal-sub,
-.profile-modal-card.is-neobrutal .section-block-desc,
-.profile-modal-card.is-neobrutal .profile-meta-row {
-    color: #555555;
-}
-
-.profile-modal-card.is-neobrutal .modal-close-btn {
-    background: #FFFFFF;
-    border: 2px solid #111111;
-    box-shadow: 3px 3px 0px 0px #111111;
-    color: #111111;
-    border-radius: var(--sketch-radius-pill);
-    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
-}
-
-.profile-modal-card.is-neobrutal .modal-close-btn:hover {
-    background: #F9A8B8;
-    transform: translate(1.5px, 1.5px);
-    box-shadow: 1.5px 1.5px 0px 0px #111111;
-}
-
-.profile-modal-card.is-neobrutal .modal-close-btn:active {
-    transform: translate(3px, 3px);
-    box-shadow: none;
-}
-
-.profile-modal-card.is-neobrutal .profile-session-card {
-    background: #FFFFFF;
-    border: 2px solid #111111;
-    box-shadow: 4px 4px 0px 0px #111111;
-    border-radius: var(--sketch-radius-box);
-}
-
-.profile-modal-card.is-neobrutal .profile-avatar {
-    background: #4ECDC4;
-    border: 2px solid #111111;
-    border-radius: var(--sketch-radius-circle);
-    color: #111111;
-}
-
-.profile-modal-card.is-neobrutal .profile-identity-name,
-.profile-modal-card.is-neobrutal .meta-value,
-.profile-modal-card.is-neobrutal .section-block-title {
-    color: #111111;
-    text-transform: lowercase;
-}
-
-.profile-modal-card.is-neobrutal .profile-status-badge.status-online {
-    color: #111111;
-    font-weight: 700;
-}
-
-.profile-modal-card.is-neobrutal .status-indicator-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: var(--sketch-radius-circle);
-    background: #4ECDC4;
-    border: 1.5px solid #111111;
-    display: inline-block;
-}
-
-.profile-modal-card.is-neobrutal .profile-section-block {
-    border-top: 2px dashed #111111;
-}
-
-.profile-modal-card.is-neobrutal .section-block-title.text-danger {
-    color: #E8635A;
-}
-
-.profile-modal-card.is-neobrutal .form-label {
-    color: #111111;
-    font-weight: 700;
-    text-transform: lowercase;
-}
-
-.profile-modal-card.is-neobrutal .form-input {
-    background: #FFFFFF;
-    border: 2px solid #111111;
-    box-shadow: 3px 3px 0px 0px #111111;
-    color: #111111;
-    border-radius: var(--sketch-radius-pill);
-}
-
-.profile-modal-card.is-neobrutal .form-input:focus {
-    border-color: #111111;
-    box-shadow: 4px 4px 0px 0px #4ECDC4;
-}
-
-.profile-modal-card.is-neobrutal .btn-primary-action {
-    background: #4ECDC4;
-    color: #111111;
-    border: 2px solid #111111;
-    border-radius: var(--sketch-radius-pill);
-    box-shadow: 3px 3px 0px 0px #111111;
-    font-weight: 800;
-    transition: transform 0.1s ease, box-shadow 0.1s ease;
-}
-
-.profile-modal-card.is-neobrutal .btn-primary-action:hover:not(:disabled) {
-    background: #4ECDC4;
-    transform: translate(1.5px, 1.5px);
-    box-shadow: 1.5px 1.5px 0px 0px #111111;
-}
-
-.profile-modal-card.is-neobrutal .btn-primary-action:active:not(:disabled) {
-    transform: translate(3px, 3px);
-    box-shadow: none;
-}
-
-.profile-modal-card.is-neobrutal .btn-danger-outline {
-    background: #E8635A;
-    color: #FFFFFF;
-    border: 2px solid #111111;
-    border-radius: var(--sketch-radius-pill);
-    box-shadow: 3px 3px 0px 0px #111111;
-    transition: transform 0.1s ease, box-shadow 0.1s ease;
-}
-
-.profile-modal-card.is-neobrutal .btn-danger-outline:hover:not(:disabled) {
-    transform: translate(1.5px, 1.5px);
-    box-shadow: 1.5px 1.5px 0px 0px #111111;
-}
-
-.profile-modal-card.is-neobrutal .btn-danger-outline:active:not(:disabled) {
-    transform: translate(3px, 3px);
-    box-shadow: none;
-}
-
-.profile-modal-card.is-neobrutal .delete-confirm-box {
-    background: #F9A8B8;
-    border: 2px solid #111111;
-    border-radius: var(--sketch-radius-box);
-    box-shadow: 3px 3px 0px 0px #111111;
-}
-
-.profile-modal-card.is-neobrutal .confirm-prompt-text {
-    color: #111111;
-    font-weight: 600;
-}
-
-.profile-modal-card.is-neobrutal .btn-secondary-action {
-    background: #FFFFFF;
-    border: 2px solid #111111;
-    border-radius: var(--sketch-radius-pill);
-    box-shadow: 2px 2px 0px 0px #111111;
-    color: #111111;
-}
-
-.profile-modal-card.is-neobrutal .btn-danger-confirm {
-    background: #E8635A;
-    border: 2px solid #111111;
-    border-radius: var(--sketch-radius-pill);
-    box-shadow: 2px 2px 0px 0px #111111;
-    color: #FFFFFF;
-}
-
-/* ==========================================================================
-   THEME TOGGLE & DARK BRUT MODE OVERRIDES ([data-theme="dark"])
-   ========================================================================== */
-
-.nb-theme-toggle-face {
-    padding: 7px 13px;
-    font-size: 12px;
-    font-weight: 800;
-}
-
-.nb-theme-toggle-face.is-light {
-    color: #FFFFFF;
-}
-
-.nb-theme-toggle-face.is-dark {
-    color: #111111;
-}
 
 [data-theme="dark"] #root > main.arena-page,
 [data-theme="dark"] .arena-page {
@@ -1951,50 +1557,6 @@
     color: #454252;
 }
 
-[data-theme="dark"] .profile-modal-card.is-neobrutal {
-    background: #161925;
-    border-color: #e6dfd1;
-    box-shadow: 6px 6px 0px 0px var(--arcade-shadow-lavender);
-    color: #f2ede4;
-}
-
-[data-theme="dark"] .profile-modal-card.is-neobrutal .modal-heading,
-[data-theme="dark"] .profile-modal-card.is-neobrutal .profile-identity-name,
-[data-theme="dark"] .profile-modal-card.is-neobrutal .meta-value,
-[data-theme="dark"] .profile-modal-card.is-neobrutal .section-block-title,
-[data-theme="dark"] .profile-modal-card.is-neobrutal .form-label,
-[data-theme="dark"] .profile-modal-card.is-neobrutal .profile-status-badge.status-online {
-    color: #f2ede4;
-}
-
-[data-theme="dark"] .profile-modal-card.is-neobrutal .modal-sub,
-[data-theme="dark"] .profile-modal-card.is-neobrutal .section-block-desc,
-[data-theme="dark"] .profile-modal-card.is-neobrutal .profile-meta-row {
-    color: #9499ad;
-}
-
-[data-theme="dark"] .profile-modal-card.is-neobrutal .profile-session-card,
-[data-theme="dark"] .profile-modal-card.is-neobrutal .form-input,
-[data-theme="dark"] .profile-modal-card.is-neobrutal .modal-close-btn,
-[data-theme="dark"] .profile-modal-card.is-neobrutal .btn-secondary-action {
-    background: #0b0d13;
-    border-color: #e6dfd1;
-    box-shadow: 4px 4px 0px 0px var(--arcade-shadow-teal);
-    color: #f2ede4;
-}
-
-[data-theme="dark"] .profile-modal-card.is-neobrutal .profile-section-block {
-    border-top-color: rgba(230, 223, 209, 0.24);
-}
-
-[data-theme="dark"] .profile-modal-card.is-neobrutal .btn-primary-action,
-[data-theme="dark"] .profile-modal-card.is-neobrutal .btn-danger-outline,
-[data-theme="dark"] .profile-modal-card.is-neobrutal .delete-confirm-box,
-[data-theme="dark"] .profile-modal-card.is-neobrutal .btn-danger-confirm {
-    border-color: #e6dfd1;
-    box-shadow: 4px 4px 0px 0px var(--arcade-shadow-amber);
-}
-
 /* ==========================================================================
    KEYFRAMES & REDUCED MOTION
    ========================================================================== */
@@ -2028,15 +1590,6 @@
     }
 }
 
-@keyframes nbSpinSlow {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .arena-page *,
     .arena-page *::before,
@@ -2060,13 +1613,15 @@
     }
 
     .arena-topbar {
-        grid-template-columns: 1fr auto;
+        grid-template-columns: minmax(0, 1fr) auto;
         grid-template-rows: auto auto;
     }
 
     .arena-scorecard {
         grid-column: 1 / -1;
         order: 3;
+        width: 100%;
+        min-width: 0;
     }
 
     .arena-stage {
@@ -2102,9 +1657,22 @@
 }
 
 @media (max-width: 600px) {
+    .arena-topbar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .arena-header-actions {
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
     .arena-stage {
         grid-template-columns: 1fr;
         grid-template-rows: 260px auto 260px;
+    }
+
+    .arena-stage .card-local {
+        order: 1;
     }
 
     .arena-center-duel {
@@ -2112,10 +1680,20 @@
         min-height: 195px;
     }
 
+    .arena-stage .card-remote {
+        order: 3;
+    }
+
     .scorecard-side {
-        min-width: 110px;
+        min-width: 0;
+        flex: 1;
         gap: 8px;
         padding: 4px 8px;
+    }
+
+    .scorecard-body,
+    .scorecard-body-inner {
+        width: 100%;
     }
 
     .scorecard-num {
